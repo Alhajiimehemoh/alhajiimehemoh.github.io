@@ -19,7 +19,8 @@ pdfmetrics.registerFontFamily('DMSans', normal='DMSans-400', bold='DMSans-700', 
 INK = colors.HexColor('#0F2430'); GREEN = colors.HexColor('#0B7A5C'); SOFT = colors.HexColor('#DDF0E8')
 AMBER = colors.HexColor('#D68A00'); AMBER_SOFT = colors.HexColor('#FBEBC8'); MUTED = colors.HexColor('#475D68')
 RULE = colors.HexColor('#D3DED9'); PAPER = colors.HexColor('#F3F6F4'); WHITE = colors.white
-SITE = 'alhajiimehemoh.github.io'
+from site_config import SITE_URL
+SITE = SITE_URL.split('//')[1].strip('/')
 W, H = A4
 M = 16 * mm
 

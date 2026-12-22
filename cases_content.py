@@ -408,12 +408,12 @@ The platform is planned to be cloud-hosted, mobile-friendly with a mobile app, r
 
 case(slug='case-this-website', title='This website', status='Built', stage=3, types='it systems', motif='browser', screens_real=True,
      short='A fast, free-to-host personal site with notes, free resources, case studies, offline support and dark mode.',
-     desc='Case study: how alhajiimehemoh.github.io is built: a static site generated with Python, hosted free on GitHub Pages, with notes, 17 free resources, case studies, offline support and dark mode.',
+     desc='Case study: how this website is built: a static site generated with Python, hosted free on Cloudflare Pages, with notes, 17 free resources, case studies, offline support and dark mode.',
      lede='A fast, free-to-host website that works on a basic phone, keeps working offline and turns my notes and templates into something people can use.',
-     tools=['Python', 'HTML and CSS', 'JavaScript', 'GitHub Pages', 'PWA'],
-     glance=[('40', 'pages generated from source'), ('17', 'free downloadable resources'), ('19', 'practical notes'), ('Free', 'hosting on GitHub Pages')],
+     tools=['Python', 'HTML and CSS', 'JavaScript', 'Cloudflare Pages', 'Offline web app'],
+     glance=[('60+', 'pages generated from source'), ('17', 'free downloadable resources'), ('19', 'practical notes'), ('Free', 'hosting on Cloudflare Pages')],
      facts=[('Owner', 'Alhaji Ibrahim Mehemoh'), ('My role', 'Planning, writing and direction, built with AI-assisted development'),
-            ('Hosting', 'GitHub Pages, free'), ('Audience', 'Employers, NGOs, clients and anyone learning data and IT skills')],
+            ('Hosting', 'Cloudflare Pages, free plan'), ('Audience', 'Employers, NGOs, clients and anyone learning data and IT skills')],
      notes=['note-small-organisation-website', 'note-backup-rule'],
      resources=['dashboard-design-checklist.pdf'],
      body='''## The goal
@@ -422,7 +422,7 @@ I wanted one place that shows what I do, proves it with real work and gives some
 
 ## How it is built
 
-::flow Content in Python and JSON > Build script generates every page > Resources built as PDF and Excel > Pushed to GitHub > Live on GitHub Pages | One build command regenerates the whole site.
+::flow Content in Python and JSON > Build script generates every page > Resources built as PDF and Excel > Pushed to GitHub > Published by Cloudflare | One build command regenerates the whole site.
 
 - Every page is generated from a small set of source files, so the menu, footer and styles stay consistent.
 - Notes are written in a simple text format with tables, checklists, callouts and diagrams.
@@ -448,11 +448,104 @@ Screens of RHCI projects are clearly labelled as design mockups with sample data
 
 The site is updated as new notes, resources and projects are added, and every change is checked on desktop and mobile before it goes live.''')
 
+case(slug='case-growth-centre', title='Growth Centre student management system', status='Built', stage=3, types='systems it', screens_real=True, demo_data=True,
+     short='Runs a computer training school from one screen: registration, classes, fees, exams, ID cards and certificates, even when the internet is down.',
+     desc='Case study: an offline-first student management system for Growth Centre Computer Training Institute in Bo, covering registration, class seats, fees, exams, ID cards, certificates and a student portal.',
+     lede='A training school runs on registers, receipts, exam lists and certificates. This system puts them in one place and keeps the front desk working through power and network cuts.',
+     tools=['Flask', 'PostgreSQL', 'JavaScript', 'Offline web app', 'QR codes'],
+     glance=[('Offline first', 'the front desk keeps working without internet'), ('5,000', 'students planned and tested for'), ('4', 'staff roles, each with its own permissions'), ('QR', 'checks on ID cards and certificates')],
+     facts=[('Organisation', 'Growth Centre Computer Training Institute, Bo'), ('My role', 'Requirements, design and build, with AI-assisted development'),
+            ('Made for', 'Front desk, instructors, accountant, administrator and students'), ('Hosting', 'Cloud database and web service, with copies on each device')],
+     notes=['note-excel-to-database', 'note-qr-code-registration'],
+     resources=[],
+     body='''## The challenge
+
+A busy training centre has students joining every month, several class times a day and a fixed number of computers. The front desk has to know who is in which class, who has paid, who is due for an exam and who is ready to graduate. On paper, each of those questions means opening a different book.
+
+Power and internet also come and go in Bo, so a system that only works online would stop the front desk at the worst moment.
+
+## One screen to start the day
+
+::shot 01-today-screen | The Today screen: seats in every class, online applications, students to call and exams due.
+
+The first page answers the questions staff ask each morning. It shows free seats per class time, new online applications, students who have missed three days in a row and students due for an exam.
+
+## What it covers
+
+| Area | What staff can do |
+| Registration | Register a student with a photo and next of kin, get an automatic ID number and track the registration kit |
+| Classes | Place students in courses and class times, with a seat limit and a waiting list |
+| Fees | Record payments, print receipts and statements, and see who still owes |
+| Exams | Keep a timetable, a question bank and timed on-screen tests that are marked automatically |
+| Graduation | See who is ready, then issue certificates and results in one batch |
+| Computer lab | Record each computer's condition, repairs and who sits where |
+
+::shot 02-student-list | Every student with their current course and progress through the programme.
+
+## Working without internet
+
+::flow Staff save a record > It is kept on the device > The internet returns > Changes sync to the cloud > Other devices update | Nobody has to wait for a connection to register a student or take a payment.
+
+Each device has its own letter inside student and certificate numbers, so two computers that are offline at the same time can never create the same number.
+
+::shot 04-computer-lab-register | The lab register: which computers work, which need repair and which seats are free.
+
+## Cards and certificates that can be checked
+
+ID cards and certificates carry a QR code. Scanning one opens a page that says whether it is valid. Employers can check up to 20 certificates at once, and a lost card stops working as soon as it is replaced.
+
+## Protecting the records
+
+- Admin, front desk, instructor and accountant logins each see only what they need.
+- Every change is recorded with who made it and when.
+- A full backup is made automatically each day.
+
+> **Tip:** If you run a school or training centre, start by listing the questions you are asked every morning. A good system answers those first.''')
+
+case(slug='case-edu360', title='AIM Edu360, school management', status='In development', stage=2, types='systems', motif='path',
+     short='A school management product for primary and secondary schools in Bo and the Southern Province. Being built now.',
+     desc='AIM Edu360 is a school management system in development by AIM-Tech for primary and secondary schools in Bo and the Southern Province of Sierra Leone.',
+     lede='My first software product: one system for admissions, classes, attendance, results and fee records, designed for the way schools in Bo and the Southern Province work.',
+     tools=['Django', 'PostgreSQL', 'HTMX', 'System design'],
+     glance=[('Bo first', 'then the wider Southern Province'), ('Primary and secondary', 'private, mission and assisted schools'), ('Flat fee', 'one price per school'), ('Pilot', 'one term, alongside current records')],
+     facts=[('Product by', 'AIM-Tech, Bo'), ('My role', 'Product design and development, with AI-assisted development'),
+            ('Status', 'In development'), ('Looking for', 'A school in Bo to take part in the pilot')],
+     notes=['note-excel-to-database', 'note-data-decisions'],
+     resources=[],
+     body='''## Why I am building it
+
+Head teachers and proprietors spend evenings adding up marks, checking fee books and rewriting registers. Parents wait for news, and owners with more than one school struggle to see how each one is doing.
+
+## What the first version is for
+
+- Keep one record per pupil, from admission onwards.
+- Record attendance, marks and results without copying them twice.
+- Record fees that have been paid and see who still owes. The first version records payments; it does not collect them.
+- Give each person a login that shows only what their job needs.
+- Let guardians follow their own child with a printed activation code.
+
+## How the pilot will work
+
+::flow Choose one school > Load classes and pupils > Run beside current records for one term > Compare the results > Decide together | The school keeps its own registers during the pilot, so nothing is at risk.
+
+> **Example:** At the end of term the school compares its handwritten results with the ones from the system. Any difference is found and explained before anyone relies on it.
+
+## Want your school to be part of it?
+
+I am looking for a school in Bo that would like to help shape the product. Send me a message on WhatsApp and tell me how many pupils you have and what takes you the most time.''')
+
+# Order shown on the Projects page
+_ORDER = ['case-growth-centre', 'case-epi-dashboard', 'case-survey123', 'case-chw-card-studio', 'case-epi-data-audit',
+          'case-edu360', 'case-staff-id-cards', 'case-dms', 'case-encms', 'case-campaign-inventory', 'case-staff-management', 'case-this-website']
+CASES.sort(key=lambda c: _ORDER.index(c['slug']))
+
 MORE_WORK = [
+    ('Website', 'Website for a shop in Bo', 'A phone-friendly site that shows customers what the shop sells and how to reach it. I built it, put it online and look after it.', 'web'),
     ('Training manual', 'Data analytics and BI for M&E professionals', 'A comprehensive training manual on data analytics and business intelligence for M&E staff.', 'teach'),
     ('Template', 'Weekly data quality check', 'A redesigned Word template with interactive checkboxes for the weekly checks run with my Assistant Data Officer.', 'check'),
     ('Report', 'Procurement projection for CHW supplies', 'A projection report to plan supplies for the community health worker programme.', 'report'),
     ('Certificates', 'CHW home visit training certificates', 'Managed the certificates for community health workers trained in home visits.', 'teach'),
     ('Design', 'Malaria campaign visual assets', 'Banner, cap and polo shirt mockups for a malaria campaign partnership.', 'web'),
+    ('Documents', 'Job descriptions and agreements', 'Job descriptions for data roles and a memorandum of understanding for computer equipment.', 'report'),
     ('Form', 'Contract staff exit clearance form', 'A clear exit clearance form so departing contract staff return equipment and close accounts.', 'office'),
 ]

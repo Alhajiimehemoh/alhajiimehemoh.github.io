@@ -2,6 +2,7 @@
 import datetime, json, os
 import site_config as C
 from layout import *
+from services_content import GROUPS, SERVICES
 
 
 def head(title, lede, extra=''):
@@ -89,7 +90,7 @@ def make_downloads():
             t.setStyle(TableStyle([('SPAN', (0, 0), (-1, 0)), ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#E3EFEA')),
                                    ('GRID', (0, 0), (-1, -1), 0.3, colors.HexColor('#B9C7C2')), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]))
             el += [t, Spacer(1, 8)]
-        el.append(Paragraph('Alhaji Ibrahim Mehemoh, Data Officer and M&amp;E specialist. alhajiimehemoh.github.io', b))
+        el.append(Paragraph('Alhaji Ibrahim Mehemoh, Data Officer and M&amp;E specialist. ' + SITE_HOST, b))
         doc.build(el)
     except Exception as e:
         print('pdf skipped:', e)
@@ -273,15 +274,16 @@ def demo():
 
 # ------------------------------------------------------------------ now, glossary, request, privacy, offline
 def now():
-    body = head('What I am doing now', 'A short, honest snapshot. Last reviewed: October 2026.') + '''
-<section class="section"><div class="wrap prose">
-  <ul class="bullets">
-    <li><strong>Work:</strong> managing immunisation, home visit and malaria data at RHCI, and supporting the field teams who use the Survey123 forms.</li>
-    <li><strong>Studying:</strong> Computer Science.</li>
-    <li><strong>Building:</strong> reusable dashboard and data quality templates for health programmes.</li>
-    <li><strong>Open to:</strong> consulting, short contracts and full-time roles in M&amp;E and health data.</li>
+    body = head('What I am doing now', 'A short, honest snapshot. Last reviewed: December 2026.') + '''
+<section class="section"><div class="wrap">
+  <ul class="now-list">
+    <li><h2>At RHCI</h2><p>Managing immunisation, home visit and malaria data, and supporting the field teams who collect it.</p></li>
+    <li><h2>For clients</h2><p>Management software for a motel, and a website for a shop in Bo that I built and now look after.</p></li>
+    <li><h2>My own product</h2><p><a href="case-edu360.html">AIM Edu360</a>, a school management system for Bo and the Southern Province. I am looking for a school to join the pilot.</p></li>
+    <li><h2>Studying</h2><p>Computer Science, with an hour of maths most evenings: algebra, calculus and statistics.</p></li>
+    <li><h2>Open to</h2><p>Consulting, short contracts and full-time roles in M&amp;E and health data, and new AIM-Tech clients.</p></li>
   </ul>
-  <p>This page is inspired by the <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page movement</a>.</p>
+  <p class="small muted">This page is inspired by the <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page movement</a>.</p>
 </div></section>''' + cta('Working on something similar?', 'Tell me about it.')
     page('now.html', 'Now | Alhaji Ibrahim Mehemoh', 'What Alhaji Ibrahim Mehemoh is working on and studying now.', body, crumbs=[('Now', None)])
 
@@ -312,6 +314,8 @@ def glossary():
 
 
 def request():
+    pk = ''.join('<option>IT support (%s)</option>' % x for x in ('Starter', 'Standard', 'Premium'))
+    svc_opts = ''.join('<optgroup label="%s">%s%s</optgroup>' % (esc(g['title']), ''.join('<option>%s</option>' % esc(x['form']) for x in SERVICES if x['group'] == g['key']), pk if g['key'] == 'it' else '') for g in GROUPS)
     body = head('Request a quote', 'Tell me what you need. I reply with a plan and a quote, usually within a day. Do not include patient or staff names.') + f'''
 <section class="section"><div class="wrap narrow">
   <form {form_attrs()} id="requestForm">
@@ -322,8 +326,7 @@ def request():
     <div class="field"><label for="rq-wa">WhatsApp number (optional)</label><input id="rq-wa" name="whatsapp" type="tel" autocomplete="tel"></div>
     <div class="field"><label for="rq-service">Service</label>
       <select id="rq-service" name="service">
-        <optgroup label="Data and M&amp;E"><option>Dashboards and reports</option><option>Survey and form design</option><option>Data quality audits</option><option>M&amp;E reporting</option><option>Data systems</option><option>Training</option></optgroup>
-        <optgroup label="IT support"><option>Technical support and hardware</option><option>Networking and internet</option><option>Web and digital</option><option>Security and backups</option><option>Office and NGO IT support</option><option>IT support (Starter)</option><option>IT support (Standard)</option><option>IT support (Premium)</option></optgroup>
+        {svc_opts}
         <option>Something else</option>
       </select></div>
     <div class="field"><label for="rq-budget">Budget range</label>
@@ -335,7 +338,7 @@ def request():
   </form>
 </div></section>'''
     page('request.html', 'Request a quote | Alhaji Ibrahim Mehemoh',
-         'Request a quote for a dashboard, data collection form, M&E support, training or IT support from Alhaji Ibrahim Mehemoh.',
+         'Request a quote for a dashboard, form, management software, website, IT support, document or ID cards from Alhaji Ibrahim Mehemoh.',
          body, crumbs=[('Request a quote', None)])
 
 
@@ -367,14 +370,14 @@ def capability():
     body = f'''<div class="wrap doc">
   <div class="doc-actions no-print"><button class="btn btn-primary" type="button" data-print>Print or save as PDF</button> <a class="btn" href="capability-statement.pdf" download>Download PDF</a></div>
   <header class="doc-head"><h1>Alhaji Ibrahim Mehemoh</h1><p>Data Officer and M&amp;E specialist &middot; Bo, Sierra Leone</p>
-  <p>{EMAIL} &middot; WhatsApp +232 79 301 430 &middot; alhajiimehemoh.github.io</p></header>
-  <h2>What I do</h2><p>I turn field data into decisions for health programmes: mobile data collection, dashboards, data quality and M&amp;E reporting.</p>
-  <h2>Core services</h2><ul class="bullets"><li>Survey123 and XLSForm data collection design</li><li>Power BI and Excel dashboards</li><li>Data quality reviews and indicator reporting</li><li>Health data systems (PostgreSQL, Flask, Google Apps Script)</li><li>Staff training in Excel and data skills</li><li>Office IT, networks and cybersecurity basics</li></ul>
-  <h2>Recent work</h2><ul class="bullets"><li>EPI reporting dashboard in Power BI</li><li>Survey123 forms for hospitalisation notification and field tools</li><li>CHW Card Studio, a card issuing tool</li><li>An 11-module data management system for vaccine and programme data</li></ul>
+  <p>{EMAIL} &middot; WhatsApp +232 79 301 430 &middot; {SITE_HOST}</p></header>
+  <h2>What I do</h2><p>I help health programmes turn field data into decisions, and I build software, websites and IT setups for schools, training centres, clinics and businesses. Client software, website and IT work is done under the name AIM-Tech.</p>
+  <h2>Core services</h2><ul class="bullets"><li><strong>Data and M&amp;E:</strong> Survey123 forms, Power BI and Excel dashboards, data quality audits, indicator reporting and training</li><li><strong>Software and websites:</strong> management systems (PostgreSQL, Flask, Django), offline web apps, business websites</li><li><strong>IT support:</strong> hardware, networks, backups, security and monthly support</li><li><strong>Documents and ID cards:</strong> reports, manuals, agreements, staff and student cards with QR checks</li></ul>
+  <h2>Recent work</h2><ul class="bullets"><li>Offline-first student management system for Growth Centre Computer Training Institute, Bo</li><li>EPI reporting dashboard in Power BI and a multi-stage EPI data quality audit</li><li>CHW Card Studio, a card issuing and verification tool</li></ul>
   <h2>Experience</h2><ul class="bullets"><li>Evaluator and Data Officer, Rural Health Care Initiative (RHCI), Oct 2024 to present</li><li>Assistant IT Manager, SLIEPA, 2023 to 2024</li><li>IT and Data Officer, SLPP, Bo District, 2022 to 2023</li><li>ICT Tutor, Growth Centre, Bo, 2016 to 2021</li></ul>
   <h2>Working terms</h2><p>Consulting, contract and full-time. Languages: English and Krio. Available onsite in Bo and remotely.</p>
 </div>'''
-    page('capability-statement.html', 'Capability statement | Alhaji Ibrahim Mehemoh', 'One-page capability statement for Alhaji Ibrahim Mehemoh, health data and M&E specialist.',
+    page('capability-statement.html', 'Capability statement | Alhaji Ibrahim Mehemoh', 'One-page capability statement for Alhaji Ibrahim Mehemoh: health data, M&E, software and IT.',
          body, crumbs=[('Capability statement', None)], progress=False)
 
 
@@ -493,8 +496,8 @@ def sitemap(today):
 
 
 def pwa(today):
-    man = {"name": "Alhaji Ibrahim Mehemoh", "short_name": "Alhaji", "description": "Health data and M&E specialist, Bo, Sierra Leone.",
-           "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#F3F6F4", "theme_color": "#0F2430",
+    man = {"name": "Alhaji Ibrahim Mehemoh", "short_name": "Alhaji", "description": "Health data, M&E, software and IT. Bo, Sierra Leone.",
+           "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#F7F9FB", "theme_color": "#00244E",
            "icons": [{"src": "images/icon-192.png", "sizes": "192x192", "type": "image/png"},
                      {"src": "images/icon-512.png", "sizes": "512x512", "type": "image/png"},
                      {"src": "images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}

@@ -5,6 +5,11 @@ Anything left empty is simply hidden or falls back to something safe, so the
 site always works. Fill things in as you get them.
 """
 
+# ---- web address --------------------------------------------------------------
+# The address the site is published at, with a slash at the end. Search engines, the
+# RSS feed, share links and the free downloads all use it. Change it here only.
+SITE_URL = "https://alhajiimehemoh.github.io/"
+
 # ---- contact form -----------------------------------------------------------
 # Create a free form at https://formspree.io and paste its ID here (the part after /f/).
 # Example: if your form URL is https://formspree.io/f/xyzabcde  then  FORMSPREE_ID = "xyzabcde"

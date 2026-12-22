@@ -60,183 +60,8 @@ def tally_svg():
 
 
 # ------------------------------------------------------------------ INDEX
-index_body = f'''<div class="wrap">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="hero-top"><picture class="hero-avatar"><source type="image/webp" srcset="images/profile-square.webp"><img src="images/profile.jpeg" width="96" height="96" alt=""></picture><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to consulting, contracts and roles</p></div>
-        <h1 data-i18n="hero.h1">I help health programmes turn <span class="mark">field data</span> into decisions.</h1>
-      <p class="rotator" aria-live="off">I build <span class="rot-wrap"><span class="rot" data-words="Power BI dashboards|Survey123 forms|data quality checks|data systems|IT support|staff training">Power BI dashboards</span></span></p>
-      <p class="lede" data-i18n="hero.lede">I am a Data Officer and M&amp;E specialist at Rural Health Care Initiative in Bo District, Sierra Leone. I design Survey123 forms, Power BI dashboards and data systems that nurses, programme managers and donors can read at a glance.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="portfolio.html" data-i18n="hero.projects">See projects</a>
-        <a class="btn" href="contact.html" data-i18n="hero.contact">Contact me</a>
-        <a class="text-link" href="{CV_ASK}" target="_blank" rel="noopener" data-i18n="hero.cv">Request my CV</a>
-      </div>
-      <p class="fact" data-i18n="hero.fact">Based in Bo, Sierra Leone. Open to roles, contracts and consulting, onsite or remote.</p>
-    </div>
-    <figure class="hero-art hero-photo">
-      <picture><source type="image/webp" srcset="images/hero-portrait.webp"><img class="hero-portrait" src="images/hero-portrait.jpg" width="720" height="924" alt="Alhaji Ibrahim Mehemoh, Data Officer and M&amp;E specialist in Bo, Sierra Leone" fetchpriority="high"></picture>
-      <span class="float-badge fb-1" aria-hidden="true"><b>Survey123</b> forms</span><span class="float-badge fb-2" aria-hidden="true"><b>Power BI</b> dashboards</span><span class="float-badge fb-3"><span class="live-dot" aria-hidden="true"></span>Bo, Sierra Leone <b><time id="boClock">GMT</time></b></span>
-      <figcaption>Alhaji Ibrahim Mehemoh, Bo, Sierra Leone</figcaption>
-    </figure>
-  </section>
-  <div class="marquee-row"><span class="chips-label">Tools I use</span><div class="marquee" aria-label="Tools I use"><div class="marquee-track"><ul><li>Survey123</li><li>XLSForm</li><li>Power BI</li><li>Excel</li><li>PostgreSQL</li><li>Flask</li><li>Google Apps Script</li><li>KoboToolbox</li><li>ODK</li><li>DHIS2</li><li>WordPress</li></ul><ul aria-hidden="true"><li>Survey123</li><li>XLSForm</li><li>Power BI</li><li>Excel</li><li>PostgreSQL</li><li>Flask</li><li>Google Apps Script</li><li>KoboToolbox</li><li>ODK</li><li>DHIS2</li><li>WordPress</li></ul></div></div></div>
-  {partners()}
-  @@HOME_STATS@@
-  <div class="scroll-cue" aria-hidden="true"><span></span></div>
-</div>
+import home
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>What I do</h2><p>Most of my work sits between the field and the report: getting clean data in, and getting clear answers out.</p></div>
-    <div class="bento">
-      <a class="tile tile-green wide" href="case-epi-dashboard.html">
-        <span class="glyph glyph-bars" aria-hidden="true"><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:100%"></i></span>
-        <div><h3>Dashboards and reporting</h3><p>Power BI and Excel reports built from Survey123 exports, designed to extend as each month's data arrives.</p></div>
-        <span class="tile-link">See the EPI dashboard</span>
-      </a>
-      <a class="tile tile-ink slim" href="case-survey123.html">
-        <span class="glyph glyph-checks" aria-hidden="true"><i style="--w:5.5rem"></i><i style="--w:4rem"></i><i style="--w:6.5rem"></i></span>
-        <div><h3>Data collection and quality</h3><p>XLSForms with lookups, validation and QR autofill, plus checks for duplicates and GPS errors.</p></div>
-        <span class="tile-link">See the Survey123 work</span>
-      </a>
-      <a class="tile slim" href="case-dms.html">
-        <span class="glyph glyph-rows" aria-hidden="true"><i style="--w:70%"></i><i style="--w:92%"></i><i style="--w:55%"></i></span>
-        <div><h3>Data systems</h3><p>Databases and web tools for programmes, supplies, staff and credentials.</p></div>
-        <span class="tile-link">See the system design</span>
-      </a>
-      <a class="tile wide" href="services.html">
-        <span class="glyph glyph-rows" aria-hidden="true"><i style="--w:45%"></i><i style="--w:80%"></i><i style="--w:62%"></i></span>
-        <div><h3>IT support and training</h3><p>Networks, computers, backups and staff ICT training for offices, clinics and schools across Sierra Leone.</p></div>
-        <span class="tile-link">See services and packages</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section band band-sheet">
-  <div class="wrap">
-    <div class="section-head"><h2>Selected work</h2><p>Case studies from my work at RHCI. The screens shown are design mockups with sample data; real programme data stays with the organisation. Ask me for a walkthrough.</p></div>
-    @@HOME_WORK@@
-  </div>
-</section>
-
-<section class="section band-sheet promo-band">
-  <div class="wrap"><div class="promo promo-chart">
-    <div class="promo-copy"><h2>See how a dashboard works</h2><p>Explore an interactive EPI dashboard built on sample data. Filter by facility and month, and switch between nurse, management and donor views.</p>
-    <div class="actions"><a class="btn btn-primary" href="demo.html">Open the sample dashboard</a><a class="btn" href="resources.html">Free templates and checklists</a></div></div>
-    <figure class="mini-dash" aria-label="Animated sample chart: monthly immunisation coverage rising from 42 to 86 percent, using made-up sample data">
-      <figcaption><span><b>Penta 3 coverage</b> by month</span><span class="pill pill-design">Sample data</span></figcaption>
-      <div class="mini-kpis"><div><span>Coverage</span><strong data-count="86">86</strong><em>%</em></div><div><span>Facilities</span><strong data-count="12">12</strong></div><div><span>On time</span><strong data-count="91">91</strong><em>%</em></div></div>
-      <svg viewBox="0 0 400 180" aria-hidden="true"><g class="grid"><line x1="10" y1="150" x2="392" y2="150"/><line x1="10" y1="110" x2="392" y2="110"/><line x1="10" y1="70" x2="392" y2="70"/><line x1="10" y1="30" x2="392" y2="30"/></g><rect class="mb" style="--i:0" x="18" y="95" width="34" height="55" rx="6"/><rect class="mb" style="--i:1" x="66" y="78" width="34" height="72" rx="6"/><rect class="mb" style="--i:2" x="114" y="86" width="34" height="64" rx="6"/><rect class="mb" style="--i:3" x="162" y="68" width="34" height="82" rx="6"/><rect class="mb" style="--i:4" x="210" y="58" width="34" height="92" rx="6"/><rect class="mb" style="--i:5" x="258" y="62" width="34" height="88" rx="6"/><rect class="mb" style="--i:6" x="306" y="47" width="34" height="103" rx="6"/><rect class="mb" style="--i:7" x="354" y="38" width="34" height="112" rx="6"/><polyline class="mline" pathLength="1" points="35,81 83,64 131,72 179,54 227,44 275,48 323,33 371,24"/><circle class="md" style="--i:0" cx="35" cy="81" r="4"/><circle class="md" style="--i:1" cx="83" cy="64" r="4"/><circle class="md" style="--i:2" cx="131" cy="72" r="4"/><circle class="md" style="--i:3" cx="179" cy="54" r="4"/><circle class="md" style="--i:4" cx="227" cy="44" r="4"/><circle class="md" style="--i:5" cx="275" cy="48" r="4"/><circle class="md" style="--i:6" cx="323" cy="33" r="4"/><circle class="md" style="--i:7" cx="371" cy="24" r="4"/><text class="ml" x="35" y="170" text-anchor="middle">Jan</text><text class="ml" x="83" y="170" text-anchor="middle">Feb</text><text class="ml" x="131" y="170" text-anchor="middle">Mar</text><text class="ml" x="179" y="170" text-anchor="middle">Apr</text><text class="ml" x="227" y="170" text-anchor="middle">May</text><text class="ml" x="275" y="170" text-anchor="middle">Jun</text><text class="ml" x="323" y="170" text-anchor="middle">Jul</text><text class="ml" x="371" y="170" text-anchor="middle">Aug</text></svg>
-    </figure>
-  </div></div>
-</section>
-
-
-<section class="section laptops-band" id="tools-in-action">
-  <div class="wrap">
-    <div class="me-open" aria-hidden="true">
-      <svg class="me-svg" viewBox="0 0 420 300">
-        <defs><clipPath id="faceclip"><circle cx="210" cy="64" r="40"/></clipPath></defs>
-        <ellipse cx="210" cy="290" rx="175" ry="9" class="me-shadow"/>
-        <rect x="40" y="270" width="340" height="14" rx="4" class="me-desk"/>
-        <path class="me-body" d="M112 272c0-92 40-160 98-160s98 68 98 160z"/>
-        <path class="me-collar" d="M186 114l24 24 24-24"/>
-        <image href="images/profile-square.webp" x="170" y="24" width="80" height="80" clip-path="url(#faceclip)" preserveAspectRatio="xMidYMid slice"/>
-        <circle cx="210" cy="64" r="40" class="me-ring"/>
-        <path class="me-arm me-arm-l" d="M132 168c-12 40 4 76 34 96"/>
-        <path class="me-arm me-arm-r" d="M288 168c12 40-4 76-34 96"/>
-        <g class="me-laptop">
-          <g class="me-lid"><rect x="150" y="196" width="120" height="70" rx="6" class="lp-lid"/><rect x="157" y="203" width="106" height="56" rx="3" class="lp-glow"/>
-            <g class="me-screen"><rect x="164" y="236" width="9" height="16" class="lp-bar"/><rect x="178" y="228" width="9" height="24" class="lp-bar"/><rect x="192" y="220" width="9" height="32" class="lp-bar"/><rect x="206" y="212" width="9" height="40" class="lp-bar am"/><rect x="222" y="212" width="34" height="5" rx="2.5" class="lp-line"/><rect x="222" y="222" width="24" height="4" rx="2" class="lp-line2"/></g></g>
-          <rect x="138" y="264" width="144" height="8" rx="3" class="lp-sbase"/>
-          <circle cx="162" cy="266" r="9" class="me-hand"/><circle cx="258" cy="266" r="9" class="me-hand"/>
-        </g>
-      </svg>
-      <div class="me-bubble"><b>Let me show you how I work.</b><span>Illustration, with my real photo</span></div>
-    </div>
-    <div class="section-head sh-center"><h2>Tools in action</h2><p>Open a laptop to see the kind of work I do in each tool. All data shown is invented for illustration.</p></div>
-    <div class="lp-tabs" role="tablist" aria-label="Choose a tool">
-      <button role="tab" aria-selected="true" data-lp="pbi">Power BI</button><button role="tab" aria-selected="false" data-lp="xls">Excel</button><button role="tab" aria-selected="false" data-lp="py">Python</button>
-    </div>
-    <div class="lp-stage">
-      <figure class="laptop is-active" data-lp="pbi" aria-label="Animated laptop showing a Power BI style dashboard with invented data">
-        <div class="lp-screen"><div class="lp-display pbi">
-          <div class="pbi-top"><span class="pbi-logo"></span><b>EPI Overview</b><em>Sample data</em></div>
-          <div class="pbi-kpis"><div><span>Doses</span><b data-to="1284">0</b></div><div><span>Coverage</span><b data-to="74" data-suf="%">0</b></div><div><span>Facilities</span><b data-to="14">0</b></div></div>
-          <div class="pbi-body"><div class="pbi-bars"><i style="--h:42%;--i:0"></i><i style="--h:55%;--i:1"></i><i style="--h:49%;--i:2"></i><i style="--h:63%;--i:3"></i><i style="--h:71%;--i:4"></i><i style="--h:68%;--i:5"></i><i style="--h:79%;--i:6"></i><i style="--h:86%;--i:7"></i></div>
-          <svg class="pbi-donut" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" class="dn-bg"/><circle cx="21" cy="21" r="15.9" class="dn" pathLength="100"/><text x="21" y="24" text-anchor="middle">74%</text></svg></div>
-        </div></div>
-        <div class="lp-base"><span></span></div>
-        <figcaption>Power BI: monthly coverage dashboard</figcaption>
-      </figure>
-      <figure class="laptop" data-lp="xls" aria-label="Animated laptop showing an Excel stock sheet with a formula being typed">
-        <div class="lp-screen"><div class="lp-display xls">
-          <div class="xls-top"><span class="xls-logo">X</span><b>stock-tracker.xlsx</b></div>
-          <div class="xls-fx"><span>fx</span><code class="typer" data-text="=IF(I5<Settings!B3,&quot;REORDER&quot;,&quot;OK&quot;)"></code></div>
-          <table class="xls-grid"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
-            <tr><th>1</th><td>Item</td><td>Closing</td><td>Months</td><td>Status</td></tr>
-            <tr><th>2</th><td>ORS</td><td>680</td><td>2.7</td><td><span class="xst ok">OK</span></td></tr>
-            <tr><th>3</th><td>Paracetamol</td><td>800</td><td>1.0</td><td><span class="xst bad">REORDER</span></td></tr>
-            <tr><th>4</th><td>Gloves</td><td>80</td><td>8.0</td><td><span class="xst warn">OVERSTOCK</span></td></tr>
-            <tr><th>5</th><td>Zinc</td><td>120</td><td>1.5</td><td class="xls-sel"><span class="xst bad late">REORDER</span></td></tr></table>
-        </div></div>
-        <div class="lp-base"><span></span></div>
-        <figcaption>Excel: stock tracker with automatic flags</figcaption>
-      </figure>
-      <figure class="laptop" data-lp="py" aria-label="Animated laptop showing Python code being typed and a chart appearing">
-        <div class="lp-screen"><div class="lp-display py">
-          <div class="py-top"><i></i><i></i><i></i><b>clean_epi.py</b></div>
-          <pre class="py-code"><code class="typer" data-text="import pandas as pd
-df = pd.read_csv(&quot;epi_export.csv&quot;)
-df = df.drop_duplicates(&quot;record_id&quot;)
-bad = df[df.dose3_date < df.dose1_date]
-print(len(bad), &quot;dose order issues&quot;)
-df.groupby(&quot;month&quot;).doses.sum().plot()"></code></pre>
-          <div class="py-out"><span>&gt;&gt;&gt; 12 dose order issues</span><svg viewBox="0 0 120 40"><polyline points="0,34 17,30 34,31 51,22 68,18 85,20 102,10 120,6" class="py-line" pathLength="1"/></svg></div>
-        </div></div>
-        <div class="lp-base"><span></span></div>
-        <figcaption>Python: cleaning an export and plotting it</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-@@HOME_SERVICES@@
-
-<svg class="wave wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C240 0 480 0 720 30s480 30 720 0v30z"/></svg>
-<div class="mega" aria-hidden="true"><div class="mega-track"><span>Survey123 <i></i> Power BI <i></i> Data quality <i></i> M&amp;E reporting <i></i> Data systems <i></i> IT support <i></i> Training <i></i></span><span>Survey123 <i></i> Power BI <i></i> Data quality <i></i> M&amp;E reporting <i></i> Data systems <i></i> IT support <i></i> Training <i></i></span></div></div>
-
-<section class="section band band-ink">
-  <div class="wrap">
-    <div class="section-head"><h2>How I work</h2><p>Four steps, the same on every project, so you always know what happens next.</p></div>
-    <ol class="steps steps-line">
-      <li><h3>Understand the need</h3><p>Who reads the report, and what decision does it support?</p></li>
-      <li><h3>Design the data</h3><p>Forms, fields and checks that match how the field team really works.</p></li>
-      <li><h3>Build and test</h3><p>Validate against real exports before anyone relies on the result.</p></li>
-      <li><h3>Hand over and train</h3><p>Clear documentation, so your team can run it without me.</p></li>
-    </ol>
-  </div>
-</section>
-
-@@HOME_RESOURCES@@
-
-@@HOME_NOTES@@
-
-<section class="section band band-tint">
-  <div class="wrap">
-    <div class="section-head"><h2>What colleagues say</h2></div>
-    <div class="quotes">
-      <figure class="quote" style="margin:0"><p>Alhaji has a remarkable ability to turn complex data challenges into simple, workable systems. His Excel dashboards transformed how we track and report health program data every month.</p><footer><span class="q-av" aria-hidden="true">MH</span><span>Moses Hopanda Carter, Director of Projects, RHCI, Tikonko</span></footer></figure>
-      <figure class="quote" style="margin:0"><p>Reliable, fast, and always willing to go the extra mile. Alhaji kept our IT systems running smoothly and trained staff effectively during a critical period for our organization.</p><footer><span class="q-av" aria-hidden="true">FA</span><span>Foday Abdulai, District Secretary General, SLPP, Bo District</span></footer></figure>
-      <figure class="quote" style="margin:0"><p>His networking setup gave us stable Wi-Fi across the entire office floor, something we struggled with for months. Professional, well-documented, and completed on time.</p><footer><span class="q-av" aria-hidden="true">IT</span><span>IT client, Bo (office network setup)</span></footer></figure>
-    </div>
-  </div>
-</section>
-
-{cta()}'''
 
 person_ld = {
     "@context": "https://schema.org", "@type": "Person", "name": "Alhaji Ibrahim Mehemoh",
@@ -245,17 +70,19 @@ person_ld = {
     "worksFor": {"@type": "Organization", "name": "Rural Health Care Initiative (RHCI)"},
     "address": {"@type": "PostalAddress", "addressLocality": "Bo", "addressCountry": "SL"},
     "email": EMAIL, "telephone": "+23279301430",
-    "knowsAbout": ["Monitoring and evaluation", "Health data systems", "Survey123", "Power BI", "Excel reporting", "IT support"],
+    "knowsAbout": ["Monitoring and evaluation", "Health data systems", "Survey123", "Power BI", "Excel reporting", "Management software", "Websites", "IT support"],
+    "brand": {"@type": "Brand", "name": "AIM-Tech"},
     "knowsLanguage": ["English", "Krio"],
 }
 
 
 # ------------------------------------------------------------------ ABOUT
 about_story = [
-    ('2015', 'Where I started', 'I trained in computer software, hardware and networking at the Growth Centre Computer Training Institute in Bo. That year I also started my own small data and IT business, which still runs from an office in the Growth Centre compound.'),
+    ('2015', 'Where I started', 'I trained in computer software, hardware and networking at the Growth Centre Computer Training Institute in Bo. That year I also started my own small data and IT business, which still runs today.'),
     ('2016', 'Learning by teaching', 'As an ICT tutor and internet cafe attendant I taught Microsoft Office and fixed hardware and network problems every day. Teaching taught me to explain technical things in plain words.'),
     ('2022', 'Bigger systems', 'As IT and Data Officer for SLPP in Bo District and then Assistant IT Manager at SLIEPA in Freetown, I worked on membership databases, analysis, agency-wide infrastructure, helpdesk support, cybersecurity and staff training.'),
     ('2024', 'Health data', 'At Rural Health Care Initiative I manage immunisation, home visit and malaria programme data, build the Survey123 forms field teams use, and supervise a contract Data Assistant.'),
+    ('2026', 'Building whole systems', 'I built a student management system for Growth Centre, where I first trained. AIM-Tech is now the name I use for client software, websites and IT work, and I am developing my own product for schools, AIM Edu360.'),
 ]
 about_timeline = [
     ('Oct 2024 to present', 'Evaluator and Data Officer', 'Rural Health Care Initiative (RHCI), Tikonko', 'Health data systems, CHW database management, dashboards, mobile data collection and M&amp;E reporting. Reported a 25% accuracy improvement in programme data.', 'now'),
@@ -263,13 +90,13 @@ about_timeline = [
     ('Jan 2022 to Sep 2023', 'IT and Data Officer', 'SLPP, Bo District', 'Centralised membership databases, data analysis and digital campaign management. Reported a 30% increase in online engagement.', ''),
     ('2017', 'Registrar; Exhibition and Distribution Officer', 'NEC and NCRA', 'Short-term registration, exhibition and distribution roles.', ''),
     ('2016 to 2021', 'ICT Tutor and Internet Cafe Attendant', 'Growth Centre, Bo', 'Taught Microsoft Office to more than 200 students and handled hardware and network troubleshooting.', ''),
-    ('Sep 2015 to present', 'Independent data and IT consultant', 'Own business, Growth Centre compound, Bo', 'Data, IT support and training for individuals, offices and organisations, alongside my employed roles.', 'side'),
+    ('Sep 2015 to present', 'Independent consultant, now AIM-Tech', 'Own business, Bo', 'Data work, software, websites, IT support and training for individuals, offices and organisations, alongside my employed roles.', 'side'),
 ]
 about_skills = [
     ('chart', 'Data and M&amp;E', ['Power BI', 'Excel', 'Survey123', 'XLSForm', 'Data cleaning', 'Data quality checks', 'Indicator reporting', 'Logframes']),
-    ('db', 'Systems', ['PostgreSQL', 'Flask', 'Google Apps Script', 'Google Sheets', 'HTML and JavaScript', 'Progressive web apps', 'System design']),
-    ('wifi', 'IT and networks', ['LAN and Wi-Fi', 'Hardware repair', 'Windows', 'Backups', 'Basic security', 'WordPress', 'Helpdesk']),
-    ('teach', 'Training and communication', ['Staff ICT training', 'Data skills training', 'Reports', 'Presentations', 'Documentation', 'English and Krio']),
+    ('db', 'Software and websites', ['PostgreSQL', 'Flask', 'Django', 'JavaScript', 'Offline web apps', 'Google Apps Script', 'Cloudflare', 'WordPress', 'System design']),
+    ('wifi', 'IT and networks', ['LAN and Wi-Fi', 'Hardware repair', 'Windows', 'Backups', 'Basic security', 'Helpdesk']),
+    ('teach', 'Training and documents', ['Staff ICT training', 'Data skills training', 'Reports', 'Presentations', 'Training manuals', 'ID cards', 'English and Krio']),
 ]
 about_principles = [
     ('Solve a real problem', 'Technology should fix something people can name, like late reports or lost files.'),
@@ -286,20 +113,18 @@ about_body = f'''<div class="wrap">
     <div class="ah-text">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to roles, contracts and consulting</p>
       <h1>Hi, I am Alhaji.</h1>
-      <p class="lede">I am a Data Officer and MEL specialist in Bo, Sierra Leone. I help health programmes turn field data into decisions, and I keep the technology behind that data working.</p>
+      <p class="lede">I am a Data Officer and MEL specialist in Bo, Sierra Leone. I help health programmes turn field data into decisions, and I build the software and IT setups that other organisations in Bo run on.</p>
       <ul class="trust"><li>Based in Bo</li><li>In IT since 2015</li><li>Health data since 2024</li><li>English and Krio</li></ul>
       <div class="actions"><a class="btn btn-primary" href="{CV_ASK}" target="_blank" rel="noopener">Request my CV</a><a class="btn" href="contact.html">Contact me</a>{('<a class="text-link" href="' + esc(C.LINKEDIN) + '" target="_blank" rel="me noopener">LinkedIn</a>') if C.LINKEDIN else ''}</div>
     </div>
     <figure class="ah-photo">
       <picture><source type="image/webp" srcset="images/profile-square.webp"><img src="images/profile.jpeg" width="640" height="640" alt="Portrait of Alhaji Ibrahim Mehemoh"></picture>
-      <span class="float-badge fb-1" aria-hidden="true"><b>MEL</b> specialist</span>
-      <span class="float-badge fb-2" aria-hidden="true"><b>RHCI</b> Data Officer</span>
     </figure>
   </header>
   <div class="glance about-glance">
     <div class="gl"><b>2015</b><span>first diploma and my own small business</span></div>
     <div class="gl"><b>3</b><span>programme data areas at RHCI: EPI, home visits and malaria</span></div>
-    <div class="gl"><b>10</b><span>case studies on this site</span></div>
+    <div class="gl"><b>12</b><span>case studies on this site</span></div>
     <div class="gl"><b>17</b><span>free resources I made for others</span></div>
   </div>
 </div>
@@ -374,15 +199,15 @@ about_body = f'''<div class="wrap">
   </div>
 </section>
 
-{cta('Want to work together?', 'Send me a short description of the report, form or system you need.')}'''
+{cta('Want to work together?', 'Send me a short description of the report, system or website you need.')}'''
 page('about.html', 'About | Alhaji Ibrahim Mehemoh',
-     'Background of Alhaji Ibrahim Mehemoh: Data Officer at RHCI, trained in software, hardware and networking, working in health data and M&E in Bo, Sierra Leone.',
+     'Alhaji Ibrahim Mehemoh: Data Officer at RHCI and founder of AIM-Tech, working in health data, software and IT in Bo, Sierra Leone.',
      about_body)
 
 # ------------------------------------------------------------------ SERVICES
 FAQ = [
-    ('Where do you work?', 'Onsite in Bo and nearby areas, and remotely across Sierra Leone. Most data and dashboard work can be done remotely.'),
-    ('How much does a data project cost?', 'IT support packages are priced in Leones above. Data and M&E projects are priced by scope after a short conversation. Use the request form to describe what you need and I will reply with a plan and a quote.'),
+    ('Where do you work?', 'Onsite in Bo and nearby areas, and remotely across Sierra Leone. Most data, software, website and document work can be done remotely.'),
+    ('How much does a project cost?', 'IT support packages are priced in Leones above. Data, software, website and document work is priced by scope after a short conversation. Use the request form to describe what you need and I will reply with a plan and a quote.'),
     ('What do you need from me to start?', 'A short description of what you report on, who reads the report, and a sample of your current forms or data exports. Remove names, phone numbers and other identifying details from any sample you send.'),
     ('Which tools do you use?', 'Survey123 and XLSForm for data collection, Power BI and Excel for dashboards and reports, PostgreSQL and Flask for larger systems, and Google Apps Script for lightweight tools. I can also advise on choosing between KoboToolbox, CommCare, ODK and DHIS2.'),
     ('How do you handle sensitive data?', 'Your data stays with you. I work from exports you control, and I never publish identifiable patient or staff information on this website.'),
@@ -410,52 +235,39 @@ def row2(h, p):
     ic = icon(SVC_ICON[h]) if h in SVC_ICON else ''
     return f'<li class="reg-row two svc-row">{ic}<h3>{h}</h3><p>{p}</p></li>'
 
-from services_content import SERVICES, AUDIENCES, FINDER, PRICE_FACTORS
+from services_content import SERVICES, GROUPS, GROUP_BY, FINDER, PRICE_FACTORS
 import notes_render as NR_S
 
 
-def svc_card(sv):
-    gets = ''.join('<li>%s</li>' % esc(g) for g in sv['gets'])
-    href, label = sv['proof']
-    q = 'request.html?service=' + sv['form'].replace(' ', '+').replace('&', '%26')
-    return f"""<article class="svc-card" id="{sv['key']}" data-type="{sv['group']}">
-  <div class="svc-top">{icon(sv['icon'])}<span class="svc-grp">{'Data and M&amp;E' if sv['group'] == 'data' else 'IT support'}</span></div>
-  <h3><a class="svc-title" href="service-{sv['key']}.html">{esc(sv['title'])}</a></h3>
-  <p class="svc-lead">{esc(sv['lead'])}</p>
-  <p class="svc-l">What you get</p>
-  <ul class="svc-gets">{gets}</ul>
-  <p class="svc-fit"><b>Good for:</b> {esc(sv['fit'])}</p>
-  <div class="svc-foot"><a class="btn btn-primary" href="{q}">Ask about this</a><a class="text-link" href="service-{sv['key']}.html">Full details</a></div>
-  <p class="svc-proof">Proof: <a href="{href}">{esc(label)}</a></p>
-</article>"""
 
-
-svc_cards = ''.join(svc_card(sv) for sv in SERVICES)
 
 SVC_BY = {sv['key']: sv for sv in SERVICES}
 finder_opts = ''.join('<button type="button" class="fd-opt" data-svc="%s"><span>%s</span></button>' % (k, esc(t)) for t, k in FINDER)
 finder_res = ''.join('<div class="fd-res" data-res="%s" hidden>%s<div><p class="fd-k">I recommend</p><h3>%s</h3><p>%s</p><div class="actions"><a class="btn btn-primary" href="service-%s.html">See the details</a><a class="btn" href="request.html?service=%s">Ask about this</a></div></div></div>' % (
     sv['key'], icon(sv['icon']), esc(sv['title']), esc(sv['lead']), sv['key'], sv['form'].replace(' ', '+').replace('&', '%26')) for sv in SERVICES)
 price_html = ''.join('<li><b>%s</b><span>%s</span></li>' % (esc(a), esc(b)) for a, b in PRICE_FACTORS)
-aud = ''.join('<li><span class="aud-art">%s</span><b>%s</b></li>' % (NR_S.hero_art(m), esc(a)) for a, m in AUDIENCES)
-jump = ''.join('<a href="service-%s.html">%s%s</a>' % (sv['key'], icon(sv['icon']), esc(sv['title'])) for sv in SERVICES)
+def svc_entry(sv):
+    q = 'request.html?service=' + sv['form'].replace(' ', '+').replace('&', '%26')
+    return f"""<article class="sv" id="{sv['key']}">
+  <h3><a href="service-{sv['key']}.html">{esc(sv['title'])}</a></h3>
+  <p>{esc(sv['lead'])}</p>
+  <p class="sv-fit">Good for {esc(sv['fit'] if sv['fit'][1:2].isupper() else sv['fit'][0].lower() + sv['fit'][1:])}.</p>
+  <p class="sv-act"><a class="text-link" href="service-{sv['key']}.html">Details</a><a class="text-link" href="{q}">Ask for a quote</a></p>
+</article>"""
+
+
+svc_groups = ''.join(f"""<section class="sv-group" id="{g['key']}" aria-labelledby="{g['key']}-h">
+  <div class="sv-head"><h2 id="{g['key']}-h">{esc(g['title'])}</h2><p>{esc(g['blurb'])}</p></div>
+  <div class="sv-list">{''.join(svc_entry(sv) for sv in SERVICES if sv['group'] == g['key'])}</div>
+</section>""" for g in GROUPS)
 services_body = f'''<div class="wrap">
   <div class="page-head svc-hero">
-    <div>
-      <h1>Services</h1>
-      <p class="lede">Data and M&amp;E work for health programmes and NGOs, plus practical IT support for offices, clinics and schools in Bo and across Sierra Leone.</p>
-      <div class="actions"><a class="btn btn-primary" href="request.html">Request a quote</a><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp me</a></div>
-      <ul class="trust"><li>Based in Bo</li><li>Onsite in Bo, remote nationwide</li><li>English and Krio</li><li>Quick replies on WhatsApp</li></ul>
-    </div>
-    <nav class="svc-jump" aria-label="Jump to a service"><p>Jump to a service</p>{jump}</nav>
+    <h1>Services</h1>
+    <p class="lede">Data and M&amp;E for health programmes. Software and websites for schools and businesses. IT support, documents and ID cards for the people who keep them running.</p>
+    <div class="actions"><a class="btn btn-primary" href="request.html">Request a quote</a><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp me</a></div>
+    <nav class="sv-jump" aria-label="Service groups">{''.join('<a href="#%s">%s</a>' % (g['key'], esc(g['title'])) for g in GROUPS)}<a href="#packages">IT packages and prices</a></nav>
   </div>
 </div>
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>Who I work with</h2></div>
-    <ul class="aud">{aud}</ul>
-  </div>
-</section>
 <section class="section finder-band" id="finder">
   <div class="wrap">
     <div class="section-head"><h2>Which service do I need?</h2><p>Pick the sentence that sounds most like you.</p></div>
@@ -463,11 +275,13 @@ services_body = f'''<div class="wrap">
   </div>
 </section>
 <section class="section" id="all-services">
-  <div class="wrap">
-    <div class="section-head"><h2>What I can do for you</h2><p>Data and M&amp;E work is priced by scope: send me your need and I will reply with a plan and a quote. IT support has fixed packages below.</p></div>
-    <div class="filters" role="group" aria-label="Filter services"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All 11</button><button type="button" class="filter" data-filter="data" aria-pressed="false">Data and M&amp;E</button><button type="button" class="filter" data-filter="it" aria-pressed="false">IT support</button></div>
-    <p class="small muted" id="filterCount" data-noun="service" role="status" aria-live="polite"></p>
-    <div class="svc-grid" data-filter-target>{svc_cards}</div>
+  <div class="wrap">{svc_groups}</div>
+</section>
+<section class="section aimtech" id="aim-tech">
+  <div class="wrap at-in">
+    <div><h2>Working with AIM-Tech</h2></div>
+    <div><p>AIM-Tech is the name I use for client software, websites and IT work. You deal with me directly, from the first conversation to the final handover.</p>
+    <ul class="ticks"><li>The scope is written down and agreed before work starts</li><li>Each payment is linked to something delivered</li><li>One-time costs and yearly costs are listed separately</li><li>Your data and your files belong to you</li></ul></div>
   </div>
 </section>
 
@@ -490,7 +304,7 @@ services_body = f'''<div class="wrap">
       <tr><th scope="row">How it is priced</th><td>Le 250 to Le 600</td><td class="cmp-hi">Le 800 to Le 2,500</td><td>Le 3,000+ per month contract</td></tr>
       <tr><th scope="row">Typical work</th><td>Setup, troubleshooting, printers, clean-up</td><td class="cmp-hi">Wi-Fi and routers, staff PC setup, network design, Excel templates</td><td>Ongoing support, backups and security checks, systems and training, priority response</td></tr>
     </tbody></table></div>
-    <div class="section-head" id="pricing" style="margin-top:3rem;scroll-margin-top:6rem"><h2>What affects the price</h2><p>Data and M&amp;E work is quoted after a short conversation. These are the things that make the biggest difference.</p></div>
+    <div class="section-head" id="pricing" style="margin-top:3rem;scroll-margin-top:6rem"><h2>What affects the price</h2><p>Everything except the IT packages is quoted after a short conversation. These are the things that make the biggest difference.</p></div>
     <ul class="pf">{price_html}</ul>
   </div>
 </section>
@@ -516,14 +330,14 @@ services_body = f'''<div class="wrap">
 {cta('Ready to start?', 'Describe the problem in a few lines. I will tell you what I would do and what it costs.')}'''
 sv_ld = {
     "@context": "https://schema.org", "@type": "ProfessionalService",
-    "name": "Alhaji Ibrahim Mehemoh, Data, M&E and IT Support", "url": BASE + "services.html",
+    "name": "Alhaji Ibrahim Mehemoh, Data, Software and IT Support", "alternateName": "AIM-Tech", "url": BASE + "services.html",
     "image": BASE + "images/og-image.jpg", "telephone": "+23279301430", "email": EMAIL,
     "areaServed": {"@type": "Country", "name": "Sierra Leone"},
     "address": {"@type": "PostalAddress", "addressLocality": "Bo", "addressCountry": "SL"},
-    "knowsAbout": ["Monitoring and evaluation", "Dashboards", "Survey design", "Computer networking", "IT support"],
+    "knowsAbout": ["Monitoring and evaluation", "Dashboards", "Survey design", "Management software", "Websites", "Computer networking", "IT support", "ID cards"],
 }
-page('services.html', 'Services | Data, M&E and IT Support in Sierra Leone',
-     'Dashboards, Survey123 forms, data quality audits, M&E reporting, IT support and networking in Bo and across Sierra Leone. IT packages priced in Leones.',
+page('services.html', 'Services | Data, Software, Websites and IT Support in Sierra Leone',
+     'Dashboards, Survey123 forms, management software, websites, IT support, documents and ID cards in Bo and across Sierra Leone. IT packages priced in Leones.',
      services_body, ld=[sv_ld, faq_ld()], crumbs=[('Services', None)])
 
 # ------------------------------------------------------------------ PROJECTS (portfolio + case studies)
@@ -576,7 +390,7 @@ def stepper(c):
 def proj_card(c, featured=False):
     img, real = cover_img(c)
     tags = ' &middot; '.join(esc(t) for t in c['tools'][:3])
-    mock = ('<span class="mock-tag">%s</span>' % ('Screenshot' if c.get('screens_real') else 'Design mockup')) if real else ''
+    mock = ('<span class="mock-tag">%s</span>' % ('Real screen, sample data' if c.get('demo_data') else 'Screenshot' if c.get('screens_real') else 'Design mockup')) if real else ''
     return f'''<a class="proj-card{' proj-featured' if featured else ''}" data-type="{c['types']}" href="{c['slug']}.html"><div class="proj-art">{img}{mock}</div><div class="proj-body"><div class="proj-meta">{status_pill(c)}<span class="proj-tags">{tags}</span></div><h3>{esc(c['title'])}</h3><p>{esc(c['short'])}</p>{('<ul class="proj-glance">' + ''.join('<li><b>%s</b>%s</li>' % (esc(a), esc(b)) for a, b in c['glance'][:3]) + '</ul>') if featured else ''}<span class="tile-link">Read the case study</span></div></a>'''
 
 
@@ -586,13 +400,12 @@ feat = CASES[0]
 cards = proj_card(feat, True) + ''.join(proj_card(c) for c in CASES[1:])
 n_built = sum(1 for c in CASES if c.get('status') in ('Built', 'Completed'))
 portfolio_body = f'''<div class="wrap">
-  <div class="page-head proj-hero"><h1>Projects</h1><p class="lede">Health data, M&amp;E and systems work from my role at Rural Health Care Initiative, plus earlier IT projects. Screens shown are design mockups with sample data; real programme data stays with the organisation.</p>
-  <ul class="res-stats"><li><b>{len(CASES)}</b> case studies</li><li><b>{n_built}</b> built or completed</li><li><b>{len(MORE_WORK)}</b> more pieces of work</li><li><b>1,000+</b> health workers in scope</li></ul></div>
+  <div class="page-head proj-hero"><h1>Projects</h1><p class="lede">Systems, dashboards, forms and websites I have built for a health NGO, a training centre, a college and small businesses. Every screen uses invented or sample data; real records stay with their owners.</p></div>
 </div>
 <section class="section" id="projects">
   <div class="wrap">
-    <div class="section-head"><h2>Case studies</h2><p>Each one explains the problem, the approach, what was built and how quality is protected.</p></div>
-    <div class="filters" role="group" aria-label="Filter projects by type"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="health" aria-pressed="false">Health data</button><button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems</button><button type="button" class="filter" data-filter="it" aria-pressed="false">IT and field tools</button></div>
+    <div class="section-head"><h2>Case studies</h2><p>Each one explains the problem, what I built and how the data is protected.</p></div>
+    <div class="filters" role="group" aria-label="Filter projects by type"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="health" aria-pressed="false">Health data</button><button type="button" class="filter" data-filter="systems" aria-pressed="false">Software and systems</button><button type="button" class="filter" data-filter="it" aria-pressed="false">IT and field tools</button></div>
     <p class="small muted" id="filterCount" role="status" aria-live="polite"></p>
     <div class="proj-grid" data-filter-target>{cards}
     </div>
@@ -610,9 +423,9 @@ portfolio_body = f'''<div class="wrap">
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="more-work">
   <div class="wrap">
-    <div class="section-head"><h2>More work</h2><p>Smaller pieces from my day-to-day work in data, M&amp;E and operations.</p></div>
+    <div class="section-head"><h2>More work</h2><p>Smaller pieces: websites, documents, templates and design.</p></div>
     <div class="more-grid">{more_cards}</div>
   </div>
 </section>
@@ -630,7 +443,7 @@ portfolio_body = f'''<div class="wrap">
 </section>
 {cta('Want something similar for your team?', 'Tell me what you track today and what you need to report. I will suggest the simplest system that works.')}'''
 page('portfolio.html', 'Projects | Alhaji Ibrahim Mehemoh',
-     'Health data and M&E case studies: an EPI Power BI dashboard, an EPI data quality audit, Survey123 field tools, CHW credential cards, staff ID cards and a data management system, from RHCI in Bo, Sierra Leone.',
+     'Case studies from Bo, Sierra Leone: a student management system, an EPI Power BI dashboard, Survey123 field tools, ID cards, data audits and websites.',
      portfolio_body, crumbs=[('Projects', None)])
 
 
@@ -645,6 +458,10 @@ SHOT_CAPTIONS = {
     '04-offline-stock-dashboard': 'Offline stock dashboard with reorder flags',
     '01-card-and-qr-verification': 'Sample credential card and the QR verification page',
     '01-patient-registration-workspace': 'Registration workspace with a built-in data quality checklist',
+    '01-today-screen': 'The Today screen: seats, applications, follow-ups and exams due',
+    '02-student-list': 'Student list with current course and progress',
+    '03-exams-timetable': 'Exam timetable and students due in the next 14 days',
+    '04-computer-lab-register': 'Computer lab register: condition of each computer and who sits where',
     '01-home': 'Home page with the live Bo clock and project showcase',
     '02-free-resources': 'Free resources library with previews and filters',
     '03-note-page': 'A note with contents, key points and diagrams',
@@ -652,7 +469,7 @@ SHOT_CAPTIONS = {
 }
 
 
-def case_shots(slug, real=False):
+def case_shots(slug, real=False, demo=False):
     """Design mockups in images/cases/<slug>/ (full size plus -800 thumbnails) appear here automatically."""
     d = os.path.join(OUT, 'images', 'cases', slug)
     if not os.path.isdir(d):
@@ -671,7 +488,7 @@ def case_shots(slug, real=False):
                  '<figcaption>%s</figcaption></figure>') % (tall, slug, f, esc(label), slug, thumb, esc(label), esc(label))
     if real:
         figs = figs.replace('alt="Design mockup: ', 'alt="Screenshot: ')
-        return '<section class="section-tight case-gallery"><div class="gallery-head"><h2>Screenshots</h2><p class="mock-note">Screenshots of the live site.</p></div><div class="shots">%s</div></section>' % figs
+        return '<section class="section-tight case-gallery"><div class="gallery-head"><h2>Screenshots</h2><p class="mock-note">%s</p></div><div class="shots">%s</div></section>' % ('These are real screens from the system, filled with invented student data.' if demo else 'Screenshots of the live site.', figs)
     return ('<section class="section-tight case-gallery"><div class="gallery-head"><h2>All design mockups</h2>'
             '<p class="mock-note"><span class="pill pill-design">Sample data</span> These screens show the design using invented, anonymised data. Real programme data stays with RHCI.</p></div>'
             '<div class="shots">%s</div></section>') % figs
@@ -680,7 +497,7 @@ def case_shots(slug, real=False):
 def render_case_body(c):
     def shot(m):
         name, _, cap = m.group(1).partition(' | ')
-        return '::photo images/cases/%s/%s.webp | %s | Design mockup: %s' % (c['slug'], name.strip(), cap.strip(), cap.strip())
+        return '::photo images/cases/%s/%s.webp | %s | %s: %s' % (c['slug'], name.strip(), cap.strip(), 'Screenshot' if c.get('screens_real') else 'Design mockup', cap.strip())
     body = re.sub(r'^::shot (.+)$', shot, c['body'], flags=re.M)
     return NR_C.render(body)
 
@@ -692,7 +509,7 @@ for idx, c in enumerate(CASES):
     nxt, prv = CASES[(idx + 1) % len(CASES)], CASES[idx - 1]
     html_body, toc = render_case_body(c)
     img, real = cover_img(c, 'full')
-    cap = 'Screenshot of the live site' if c.get('screens_real') else '<span class="pill pill-design">Sample data</span> Design mockup'
+    cap = 'Real screen, invented student data' if c.get('demo_data') else 'Screenshot of the live site' if c.get('screens_real') else '<span class="pill pill-design">Sample data</span> Design mockup'
     hero_art = ('<figure class="case-cover"><div class="browser"><span class="b-dots"><i></i><i></i><i></i></span>%s</div><figcaption>%s</figcaption></figure>' % (img, cap)) if real else (
         '<div class="case-art">%s<p class="art-note">Illustration, not real data</p></div>' % img)
     glance = ''.join('<div class="gl"><b>%s</b><span>%s</span></div>' % (esc(a), esc(b)) for a, b in c['glance'])
@@ -702,7 +519,7 @@ for idx, c in enumerate(CASES):
     notes_rel = ''.join('<a class="rn" href="%s.html"><span class="rn-art">%s</span><b>%s</b></a>' % (s_, NR_C.hero_art(NOTE_TITLES[s_].get('motif', 'checks')), esc(NOTE_TITLES[s_]['title'])) for s_ in c.get('notes', []) if s_ in NOTE_TITLES)
     res_rel = ''.join('<a class="rel-card" href="downloads/%s" download><img src="images/resources/%s.webp" alt="" width="720" height="562" loading="lazy"><span><span class="ftype ft-%s">%s</span><b>%s</b><em>%s</em></span></a>' % (
         f, RES_ALL[f]['slug'], {'PDF': 'pdf', 'Excel': 'xls', 'XLSForm': 'form'}[RES_ALL[f]['type']], RES_ALL[f]['type'], esc(RES_ALL[f]['title']), RES_ALL[f]['size']) for f in c.get('resources', []) if f in RES_ALL)
-    shots = case_shots(c['slug'], c.get('screens_real', False))
+    shots = case_shots(c['slug'], c.get('screens_real', False), c.get('demo_data', False))
     video = C.CASE_VIDEOS.get(c['slug'])
     video_html = '<section class="section-tight"><h2>Walkthrough video</h2>%s</section>' % video_embed(video) if video else ''
     result = C.CASE_RESULTS.get(c['slug']) if hasattr(C, 'CASE_RESULTS') else None
@@ -753,7 +570,7 @@ hire_roles = [
     ('chart', 'M&amp;E or Data Officer', 'Indicator tracking, data quality, reporting to management and donors.', 'case-epi-data-audit.html', 'EPI data quality audit'),
     ('report', 'Data Analyst', 'Cleaning, analysis and Power BI or Excel dashboards for several audiences.', 'case-epi-dashboard.html', 'EPI reporting dashboard'),
     ('form', 'Survey and data collection specialist', 'XLSForm design, field testing, collector training and supervision.', 'case-survey123.html', 'Survey123 forms and field tools'),
-    ('db', 'Systems administrator', 'Databases, web tools, user access and documentation.', 'case-dms.html', 'Data Management System'),
+    ('db', 'Systems developer or administrator', 'Databases, web apps, user access and documentation.', 'case-growth-centre.html', 'Growth Centre student system'),
     ('tool', 'IT support and help desk', 'Hardware, software, accounts, backups and user training.', 'service-hardware.html', 'Technical support service'),
     ('web', 'Web administrator', 'Fast, maintained websites, domains, hosting and email.', 'case-this-website.html', 'This website'),
     ('wifi', 'Network administrator', 'LAN and Wi-Fi design, routers, cabling and monitoring.', 'service-network.html', 'Networking service'),
@@ -761,6 +578,7 @@ hire_roles = [
 hire_bring = [
     ('From form to board report', 'I have run real programme data for a health NGO end to end: the field form, the cleaning, the dashboard and the report management reads.'),
     ('Data you can defend', 'Every correction is logged and every figure is checked against the source before anyone relies on it.'),
+    ('I build the system, not only the report', 'When spreadsheets are the problem, I can design and build the database and web app that replaces them.'),
     ('IT background behind the data', 'Years of hardware, networking and helpdesk work mean I understand the equipment and connectivity the data depends on.'),
     ('Teams that can carry on without me', 'Clear documentation and hands-on training for non-technical staff, in English and Krio.'),
 ]
@@ -838,13 +656,13 @@ hire_body = f'''<div class="wrap">
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>Proof of work</h2><p>Case studies, free resources and notes on this site.</p></div>
-    <div class="glance">
-      <a class="gl gl-link" href="portfolio.html"><b>10</b><span>case studies</span></a>
-      <a class="gl gl-link" href="resources.html"><b>17</b><span>free templates and checklists</span></a>
-      <a class="gl gl-link" href="community.html"><b>19</b><span>practical notes</span></a>
-      <a class="gl gl-link" href="demo.html"><b>1</b><span>interactive sample dashboard</span></a>
-    </div>
+    <div class="section-head"><h2>Proof of work</h2><p>Look before you ask.</p></div>
+    <ul class="plain-links two">
+      <li><a href="portfolio.html"><b>{len(CASES)} case studies</b><span>The problem, what I built and how the data is protected</span></a></li>
+      <li><a href="demo.html"><b>Interactive sample dashboard</b><span>Filter it the way a manager would</span></a></li>
+      <li><a href="resources.html"><b>17 free templates and checklists</b><span>Download one and see how I work</span></a></li>
+      <li><a href="community.html"><b>19 practical notes</b><span>How I think about data, systems and IT</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -852,11 +670,11 @@ hire_body = f'''<div class="wrap">
 
 {cta('Let us talk about the role.', 'Send me the job description or the problem you want solved. I usually reply fastest on WhatsApp.')}'''
 page('hire.html', 'Hire Me | Alhaji Ibrahim Mehemoh',
-     'Hire Alhaji Ibrahim Mehemoh for M&E, health data, Survey123, dashboards, systems administration or IT support. Based in Bo, Sierra Leone; onsite or remote.',
+     'Hire Alhaji Ibrahim Mehemoh for M&E, health data, Survey123, dashboards, systems development or IT support. Based in Bo, Sierra Leone; onsite or remote.',
      hire_body)
 
 # ------------------------------------------------------------------ CONTACT
-topics = ['Dashboard or report', 'Survey or form', 'Data quality', 'M&amp;E support', 'Data system', 'Training', 'IT support', 'Website', 'A job or role', 'Something else']
+topics = ['Dashboard or report', 'Survey or form', 'Data quality', 'M&amp;E support', 'Management software', 'Website', 'IT support', 'Documents or ID cards', 'Training', 'A job or role', 'Something else']
 topic_html = ''.join('<label class="tchip"><input type="radio" name="topic" value="%s"%s><span>%s</span></label>' % (t.replace('&amp;', '&'), ' required' if k == 0 else '', t) for k, t in enumerate(topics))
 book_href = esc(C.BOOKING_URL) if C.BOOKING_URL else esc(wa_link('Hello Alhaji, I would like to book a 20-minute call. What times suit you this week?'))
 contact_body = f'''<div class="wrap">
@@ -864,7 +682,7 @@ contact_body = f'''<div class="wrap">
     <div class="ah-text">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="openNow">Open Monday to Saturday</span></p>
       <h1>Let us talk.</h1>
-      <p class="lede">Tell me what you need: a dashboard, a form, a data review, IT support or a role. WhatsApp is the fastest way to reach me; email suits documents and proposals.</p>
+      <p class="lede">Tell me what you need: a dashboard, a system, a website, IT support, a document or a role. WhatsApp is the fastest way to reach me; email suits documents and proposals.</p>
       <ul class="trust"><li>Based in Bo, Sierra Leone</li><li>Remote across the country</li><li>English and Krio</li></ul>
     </div>
     <div class="cbig">
@@ -915,7 +733,7 @@ contact_body = f'''<div class="wrap">
   </div>
 </section>'''
 page('contact.html', 'Contact | Alhaji Ibrahim Mehemoh',
-     'Contact Alhaji Ibrahim Mehemoh in Bo, Sierra Leone by WhatsApp, email or phone for data, M&E and IT support work.',
+     'Contact Alhaji Ibrahim Mehemoh in Bo, Sierra Leone by WhatsApp, email or phone for data, software, website and IT support work.',
      contact_body, crumbs=[('Contact', None)])
 
 # ------------------------------------------------------------------ NOTES (blog), from notes.json
@@ -1017,7 +835,7 @@ for i, n in enumerate(NOTES):
       <div class="note-body">{n['html']}</div>
       {rel}
       <div class="author-card"><picture><source type="image/webp" srcset="images/profile-square.webp"><img src="images/profile.jpeg" width="84" height="84" alt="Alhaji Ibrahim Mehemoh"></picture>
-        <div><p class="ac-l">Written by</p><b>Alhaji Ibrahim Mehemoh</b><p>Data Officer and M&amp;E specialist in Bo, Sierra Leone. I build Survey123 forms, Power BI dashboards and simple data systems for health programmes, and provide IT support for small organisations.</p>
+        <div><p class="ac-l">Written by</p><b>Alhaji Ibrahim Mehemoh</b><p>Data Officer and M&amp;E specialist in Bo, Sierra Leone. I build forms, dashboards and data systems for health programmes, and software, websites and IT setups for schools and small organisations.</p>
         <p class="ac-links"><a href="about.html">About me</a><a href="contact.html">Contact</a><a href="rss.html">Follow by RSS</a></p></div></div>
     </div>
   </div>
@@ -1109,8 +927,8 @@ SCREW = '''<div class="screw-anim" aria-hidden="true"><svg viewBox="0 0 240 150"
 from services_content import DETAIL
 SVC_ART = {'dashboards': 'case-epi-dashboard/01-management-overview', 'forms': 'case-survey123/01-mobile-registration-form',
            'quality': 'case-epi-dashboard/04-data-quality-review', 'systems': 'case-dms/01-patient-registration-workspace',
-           'web': 'case-this-website/01-home', 'reporting': 'case-epi-dashboard/03-monthly-performance'}
-SVC_MOTIF = {'training': 'people', 'hardware': 'wrench', 'network': 'tools', 'security': 'shield', 'contracts': 'matrix'}
+           'web': 'case-this-website/01-home', 'software': 'case-growth-centre/01-today-screen', 'cards': 'case-chw-card-studio/01-card-and-qr-verification', 'reporting': 'case-epi-dashboard/03-monthly-performance'}
+SVC_MOTIF = {'documents': 'grid', 'training': 'people', 'hardware': 'wrench', 'network': 'tools', 'security': 'shield', 'contracts': 'matrix'}
 CASE_BY = {c['slug']: c for c in CASES}
 for k, sv in enumerate(SERVICES):
     d = DETAIL[sv['key']]
@@ -1118,7 +936,7 @@ for k, sv in enumerate(SERVICES):
     if sv['key'] in SVC_ART:
         real = 'website' in SVC_ART[sv['key']]
         art = ('<figure class="case-cover"><div class="browser"><span class="b-dots"><i></i><i></i><i></i></span><img src="images/cases/%s.webp" alt=""></div><figcaption>%s</figcaption></figure>'
-               % (SVC_ART[sv['key']], 'Screenshot of this website' if real else '<span class="pill pill-design">Sample data</span> Design mockup from my work'))
+               % (SVC_ART[sv['key']], 'Screenshot of this website' if real else 'Real screen, invented student data' if 'growth' in SVC_ART[sv['key']] else '<span class="pill pill-design">Sample data</span> Design mockup from my work'))
     else:
         art = ('<div class="case-art screw-hero">' + SCREW + '<p class="art-note">Illustration</p></div>') if sv['key'] == 'hardware' else '<div class="case-art">%s<p class="art-note">Illustration</p></div>' % NR.hero_art(SVC_MOTIF.get(sv['key'], 'checks'))
     gets = ''.join('<li>%s<span>%s</span></li>' % (icon('check'), esc(g)) for g in sv['gets'])
@@ -1129,14 +947,14 @@ for k, sv in enumerate(SERVICES):
     res_html = ''.join('<a class="rel-card" href="downloads/%s" download><img src="images/resources/%s.webp" alt="" width="720" height="562" loading="lazy"><span><span class="ftype ft-%s">%s</span><b>%s</b><em>%s</em></span></a>' % (
         f, RES_ALL[f]['slug'], {'PDF': 'pdf', 'Excel': 'xls', 'XLSForm': 'form'}[RES_ALL[f]['type']], RES_ALL[f]['type'], esc(RES_ALL[f]['title']), RES_ALL[f]['size']) for f in d['resources'] if f in RES_ALL)
     others = ''.join('<a href="service-%s.html"%s>%s%s</a>' % (o['key'], ' aria-current="page"' if o['key'] == sv['key'] else '', icon(o['icon']), esc(o['title'])) for o in SERVICES)
-    grp = 'Data and M&amp;E' if sv['group'] == 'data' else 'IT support'
+    grp = esc(GROUP_BY[sv['group']]['title'])
     wa = esc(wa_link('Hello Alhaji, I would like to ask about %s.' % sv['title'].lower()))
     pk = '<p class="svc-pk">IT support has fixed packages from Le 250. <a class="text-link" href="services.html#packages">See the packages</a></p>' if sv['group'] == 'it' else '<p class="svc-pk">Priced by scope after a short conversation. <a class="text-link" href="services.html#pricing">What affects the price</a></p>'
     body = f"""<div class="wrap">
   <header class="case-hero svc-detail-hero">
     <div class="case-hero-text">
       <p class="crumb"><a href="services.html">Services</a></p>
-      <div class="case-status"><span class="pill {'pill-ok' if sv['group'] == 'data' else 'pill-design'}">{grp}</span><span class="case-org">Bo, Sierra Leone &middot; onsite and remote</span></div>
+      <div class="case-status"><span class="case-org">{grp}</span></div>
       <h1>{esc(sv['title'])}</h1>
       <p class="lede">{esc(d['intro'])}</p>
       <div class="actions"><a class="btn btn-primary" href="{q}">Ask about this</a><a class="btn" href="{wa}" target="_blank" rel="noopener">WhatsApp me</a></div>
@@ -1172,32 +990,14 @@ for k, sv in enumerate(SERVICES):
 
 
 # ------------------------------------------------------------------ HOME (rendered last so it can show everything)
-_home_cases = ['case-epi-dashboard', 'case-survey123', 'case-chw-card-studio', 'case-epi-data-audit', 'case-dms', 'case-staff-id-cards']
-home_work = ('<div class="proj-grid home-proj">' + ''.join(proj_card(CASE_BY[c]) for c in _home_cases) + '</div>'
-             '<p class="sc-note" style="margin-top:1rem"><span class="pill pill-design">Sample data</span> Screens are design mockups. Real programme data stays with the organisation.</p>'
-             '<p style="margin-top:1rem"><a class="btn" href="portfolio.html">See all %d projects</a></p>' % len(CASES))
-home_stats = ('<div class="glance home-glance">'
-              '<a class="gl gl-link" href="portfolio.html"><b data-count="%d">%d</b><span>case studies</span></a>'
-              '<a class="gl gl-link" href="services.html"><b data-count="%d">%d</b><span>services</span></a>'
-              '<a class="gl gl-link" href="resources.html"><b data-count="%d">%d</b><span>free resources</span></a>'
-              '<a class="gl gl-link" href="community.html"><b data-count="%d">%d</b><span>practical notes</span></a></div>') % (len(CASES), len(CASES), len(SERVICES), len(SERVICES), len(RES_ALL), len(RES_ALL), len(NOTES), len(NOTES))
-home_services = ('<section class="section"><div class="wrap"><div class="svc-head-row"><div class="section-head"><h2>Services</h2><p>Data and M&amp;E for health programmes, and practical IT support for offices, clinics and schools.</p></div><div class="screw-anim" aria-hidden="true"><svg viewBox="0 0 240 150">  <rect x="20" y="96" width="200" height="34" rx="8" class="sw-board"/>  <g class="sw-chips"><rect x="40" y="104" width="26" height="18" rx="3"/><rect x="172" y="104" width="26" height="18" rx="3"/></g>  <path class="sw-trace" d="M66 113h30M144 113h28"/>  <g class="sw-screw"><circle cx="120" cy="113" r="12" class="sw-head"/><path d="M112 113h16M120 105v16" class="sw-slot"/></g>  <g class="sw-driver"><rect x="115" y="40" width="10" height="64" rx="2" class="sw-shaft"/><path d="M116 104l4 7 4-7z" class="sw-shaft"/><rect x="104" y="0" width="32" height="46" rx="10" class="sw-handle"/><path d="M112 8v30M120 8v30M128 8v30" class="sw-grip"/></g>  <g class="sw-sparks"><circle cx="100" cy="98" r="2"/><circle cx="142" cy="96" r="2"/><circle cx="96" cy="88" r="1.5"/></g></svg></div></div>'
-                 '<div class="hs-grid">' + ''.join('<a class="hs" href="service-%s.html">%s<b>%s</b><span>%s</span></a>' % (sv['key'], icon(sv['icon']), esc(sv['title']), 'Data and M&amp;E' if sv['group'] == 'data' else 'IT support') for sv in SERVICES) +
-                 '<a class="hs hs-cta" href="services.html#finder"><b>Not sure which?</b><span>Answer one question and I will point you to the right service.</span></a></div></div></section>')
-_home_res = ['me-data-quality-checklist.pdf', 'stock-tracker.xlsx', 'xlsform-cheat-sheet.pdf', 'indicator-tracker.xlsx']
-_kit = json.load(open(os.path.join(OUT, 'downloads', 'resources.json')))['kit']
-home_resources = ('<section class="section band-sheet"><div class="wrap"><div class="section-head"><h2>Free resources</h2><p>Checklists, templates and trackers you can use today. No sign-up.</p></div><div class="rel-grid home-res">' +
-                  ''.join('<a class="rel-card" href="downloads/%s" download><img src="images/resources/%s.webp" alt="" width="720" height="562" loading="lazy"><span><span class="ftype ft-%s">%s</span><b>%s</b><em>%s</em></span></a>' % (
-                      f, RES_ALL[f]['slug'], {'PDF': 'pdf', 'Excel': 'xls', 'XLSForm': 'form'}[RES_ALL[f]['type']], RES_ALL[f]['type'], esc(RES_ALL[f]['title']), RES_ALL[f]['size']) for f in _home_res) +
-                  '</div><div class="actions"><a class="btn btn-primary" href="downloads/%s" download>Download all %d as a ZIP (%s)</a><a class="btn" href="resources.html">Browse the library</a></div></div></section>') % (_kit['file'], len(RES_ALL), _kit['size'])
-_home_notes = ['note-check-epi-data-quality', 'note-dashboards-people-use', 'note-survey123-mistakes']
 _nb = {n['slug']: n for n in NOTES}
-home_notes = ('<section class="section"><div class="wrap"><div class="section-head"><h2>Latest notes</h2><p>Short, practical guides on health data, M&amp;E and IT.</p></div><div class="note-grid home-notes">' +
-              ''.join(note_row(_nb[k]) for k in _home_notes) + '</div><p style="margin-top:1.25rem"><a class="text-link" href="community.html">Read all %d notes</a></p></div></section>' % len(NOTES))
-for k, v in [('@@HOME_WORK@@', home_work), ('@@HOME_STATS@@', home_stats), ('@@HOME_SERVICES@@', home_services), ('@@HOME_RESOURCES@@', home_resources), ('@@HOME_NOTES@@', home_notes)]:
-    index_body = index_body.replace(k, v)
+_kit = json.load(open(os.path.join(OUT, 'downloads', 'resources.json')))['kit']
+index_body = home.body(CASE_BY, status_pill,
+                       [_nb[k] for k in ('note-check-epi-data-quality', 'note-dashboards-people-use', 'note-survey123-mistakes', 'note-excel-to-database')],
+                       [RES_ALL[f] for f in ('me-data-quality-checklist.pdf', 'stock-tracker.xlsx', 'indicator-tracker.xlsx', 'xlsform-cheat-sheet.pdf')],
+                       _kit, partners(), len(NOTES), len(CASES))
 page('index.html', 'Alhaji Ibrahim Mehemoh | Health Data and M&E Specialist in Bo, Sierra Leone',
-     'Data Officer and M&E specialist in Bo, Sierra Leone. Survey123 forms, Power BI dashboards, data quality and health data systems for NGOs and health programmes.',
+     'Data Officer and M&E specialist in Bo, Sierra Leone. Dashboards, data quality and Survey123 forms for health programmes, plus management software, websites, IT support and ID cards.',
      index_body, ld=person_ld)
 
 # ------------------------------------------------------------------ 404

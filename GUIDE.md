@@ -4,6 +4,18 @@
     python3 build.py
 Needs Python 3 with `openpyxl` and `reportlab` (`pip install openpyxl reportlab`). To refresh the PDFs: `python3 tools/make_pdfs.py` (needs playwright). To check links: `python3 tools/check_links.py`.
 
+## Hosting on Cloudflare Pages
+The site is published from this GitHub repo. In the Cloudflare project settings:
+
+| Setting | Value |
+|---|---|
+| Production branch | main |
+| Build command | python3 tools/make_dist.py |
+| Build output directory | dist |
+
+`_redirects` sends old addresses to the right page and `_headers` sets caching and security headers.
+The web address is set once, in `SITE_URL` in site_config.py. After changing it run `python3 tools/make_resources.py`, `python3 build.py` and `python3 tools/make_pdfs.py`, then push.
+
 ## Switch features on: edit site_config.py
 | Setting | What it turns on |
 |---|---|

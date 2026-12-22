@@ -1,5 +1,23 @@
 """Services: what each one is, what the client gets, and proof from real work.
-Deliverables describe what is offered; prices only where Alhaji has set them (IT packages)."""
+Deliverables describe what is offered; prices only where Alhaji has set them (IT packages).
+Four groups: data, soft (software and websites), it, docs (documents and ID cards)."""
+
+# Order and wording of the four service groups. blurb is used on Home and Services.
+GROUPS = [
+    dict(key='data', title='Data and M&E', pill='pill-ok',
+         blurb='Forms, checks, dashboards and reports for health programmes and NGOs, from the first field visit to the board meeting.',
+         img='cases/case-epi-dashboard/01-management-overview', cap='Design mockup, sample data'),
+    dict(key='soft', title='Software and websites', pill='pill-design',
+         blurb='Systems for schools, training centres, hotels, clinics and offices, and websites for businesses that need to be found.',
+         img='cases/case-growth-centre/01-today-screen', cap='Real screen, invented student data'),
+    dict(key='it', title='IT support', pill='pill-done',
+         blurb='Computers, networks, backups and day-to-day help for offices, clinics, schools and individuals in Bo.',
+         img='work/office-desk', cap=''),
+    dict(key='docs', title='Documents and ID cards', pill='pill-dev',
+         blurb='Reports, manuals, forms and agreements that read well, plus staff and student ID cards that can be checked by QR code.',
+         img='cases/case-chw-card-studio/01-card-and-qr-verification', cap='Design mockup, sample data'),
+]
+GROUP_BY = {g['key']: g for g in GROUPS}
 
 SERVICES = [
     dict(key='dashboards', group='data', icon='chart', title='Dashboards and reports', form='Dashboards and reports',
@@ -26,6 +44,14 @@ SERVICES = [
          lead='Hands-on training in Excel, data entry, data quality and basic dashboards for programme and facility staff.',
          gets=['A session plan built around your work', 'Practice with anonymised real examples', 'Pre and post tests to show progress', 'Handouts people keep using'],
          fit='Facility staff, data clerks and programme teams', proof=('resources.html', 'Training templates')),
+    dict(key='software', group='soft', icon='app', title='Management software', form='Management software',
+         lead='A system built around how your school, training centre, hotel, clinic or office already works, instead of a pile of registers and spreadsheets.',
+         gets=['Registration, records and ID numbers in one place', 'Fees, payments, receipts and balances', 'Reports the owner can open at any time', 'Logins that show each person only what they need', 'Works through power and network cuts where that matters'],
+         fit='Schools, training centres, hotels, clinics and offices', proof=('case-growth-centre.html', 'Growth Centre student system')),
+    dict(key='web', group='soft', icon='web', title='Websites', form='Websites',
+         lead='Fast websites for shops, organisations and professionals, with hosting, email and updates looked after.',
+         gets=['A site that loads quickly on a phone', 'Domain, hosting and email setup', 'WhatsApp, phone and email contact buttons', 'Updates and backups after launch'],
+         fit='Shops, small organisations and professionals', proof=('case-this-website.html', 'This website')),
     dict(key='hardware', group='it', icon='tool', title='Technical support and hardware', form='Technical support and hardware',
          lead='Repairs, RAM and SSD upgrades, software installation, virus removal, printer and scanner setup.',
          gets=['Diagnosis before any purchase', 'Upgrades that extend a computer\'s life', 'Clean installs and virus removal', 'Advice on what to replace and when'],
@@ -34,10 +60,6 @@ SERVICES = [
          lead='LAN and Wi-Fi setup, routers, network design and cable management for offices, NGOs and clinics.',
          gets=['Wi-Fi coverage across the whole office', 'Router and network configuration', 'Tidy, labelled cabling', 'A device setup checklist'],
          fit='Offices with slow or patchy connections', proof=('portfolio.html#projects', 'Office network support')),
-    dict(key='web', group='it', icon='web', title='Web and digital', form='Web and digital',
-         lead='Websites, domains and hosting, maintenance, professional email and basic graphics.',
-         gets=['A fast site that works on phones', 'Domain, hosting and email setup', 'Contact by WhatsApp, phone and email', 'Updates and backups'],
-         fit='Small organisations and businesses', proof=('case-this-website.html', 'This website')),
     dict(key='security', group='it', icon='lock', title='Security and backups', form='Security and backups',
          lead='Backup and recovery, antivirus and firewall setup, user accounts, access control and system checks.',
          gets=['A 3-2-1 backup routine that is tested', 'Antivirus and updates on every device', 'Separate accounts and two-step verification', 'A simple security checklist'],
@@ -46,9 +68,17 @@ SERVICES = [
          lead='Support contracts, staff training, ICT consultancy and inventory tools for organisations.',
          gets=['A named person to call when things break', 'Regular maintenance visits', 'An IT asset register', 'An ICT needs assessment and plan'],
          fit='NGOs, clinics and schools without IT staff', proof=('#packages', 'IT support packages')),
+    dict(key='documents', group='docs', icon='report', title='Reports and documents', form='Reports and documents',
+         lead='Reports, training manuals, proposals, agreements, job descriptions, forms and slides, written clearly and laid out properly.',
+         gets=['Clear writing in plain English', 'Word, PowerPoint, Excel or PDF, ready to use', 'Your logo and house style on every page', 'Templates your team can fill in again'],
+         fit='Organisations and professionals with a deadline', proof=('portfolio.html#more-work', 'Documents I have produced')),
+    dict(key='cards', group='docs', icon='card', title='ID cards and certificates', form='ID cards and certificates',
+         lead='Staff, student and health worker ID cards, and training certificates, designed for print and checkable with a QR code.',
+         gets=['Front and back at bank-card size', 'A QR code that opens a check page', 'Batch layouts ready for the printer', 'Matching certificates for training and graduation'],
+         fit='Schools, NGOs, training centres and employers', proof=('case-chw-card-studio.html', 'CHW Card Studio')),
 ]
 
-AUDIENCES = [('NGOs and health programmes', 'people'), ('Clinics and health facilities', 'health'), ('Schools and colleges', 'browser'), ('Small businesses and offices', 'wrench')]
+AUDIENCES = [('NGOs and health programmes', 'people'), ('Clinics and health facilities', 'health'), ('Schools and colleges', 'browser'), ('Shops, hotels and offices', 'wrench')]
 
 # ---------------------------------------------------------------- detail pages
 DETAIL = {
@@ -100,11 +130,18 @@ DETAIL = {
     faq=[('Do we need new equipment?', 'Not always. Better placement and configuration often fixes coverage before anything is bought.'),
          ('Can guests use the Wi-Fi safely?', 'Yes. A separate guest network keeps visitors away from office computers and files.')],
     notes=['note-ict-needs-assessment', 'note-small-business-it'], resources=['it-asset-register.xlsx'], cases=[]),
+ 'software': dict(
+    intro='When registers, receipts and spreadsheets stop agreeing with each other, one system fixes it. I build management software for schools, training centres, hotels, clinics and offices, around the way your team already works.',
+    how=[('See how you work', 'I sit with the people who do the job and write down each step, form and report.'), ('Agree the scope', 'A written list of features, what is not included, and a price for each stage.'), ('Build and try it', 'You use a working version with test data early, and I change what does not fit.'), ('Go live and support', 'Your records are moved in, staff are trained, and I stay on hand.')],
+    faq=[('Does it work when there is no internet?', 'It can. The Growth Centre system keeps working offline and syncs when the connection returns. I will tell you early if your needs allow this.'),
+         ('Do we own our data?', 'Yes. Your records are yours, and you can download them. This is written into the agreement.'),
+         ('What does it cost?', 'It depends on the features, the number of users and the hosting. I separate the one-time work from yearly costs so there are no surprises.')],
+    notes=['note-excel-to-database', 'note-qr-code-registration'], resources=[], cases=['case-growth-centre', 'case-edu360', 'case-encms']),
  'web': dict(
-    intro='A few clear pages can answer common questions, build trust and bring in enquiries at any hour. I build fast, phone-friendly sites and set up domains, hosting and email.',
-    how=[('Plan the pages', 'Home, About, Services and Contact, with one clear message.'), ('Write and design', 'Real photos and proof, contact buttons where thumbs reach.'), ('Launch', 'Domain, hosting and professional email set up.'), ('Keep it working', 'Updates, backups and fresh content when things change.')],
-    faq=[('Can hosting be free?', 'For simple sites, yes. This website is hosted free on GitHub Pages. Other options suit sites that need logins or shops.'),
-         ('Can we update it ourselves?', 'Yes. I can choose a setup your team can edit, and show you how.')],
+    intro='A few clear pages can answer common questions, build trust and bring in enquiries at any hour. I build fast, phone-friendly sites, put them online and keep them up to date.',
+    how=[('Plan the pages', 'What visitors need to know, in what order, with one clear message.'), ('Write and design', 'Real photos and proof, with contact buttons where thumbs reach.'), ('Launch', 'Domain, hosting and professional email set up.'), ('Keep it working', 'Updates, backups and fresh content when things change.')],
+    faq=[('Can hosting be free?', 'For simple sites, yes. This website runs on free hosting. Sites that need logins, payments or a large shop may need a paid plan.'),
+         ('Can we update it ourselves?', 'Yes. I can choose a setup your team can edit and show you how, or look after the updates for you.')],
     notes=['note-small-organisation-website'], resources=[], cases=['case-this-website']),
  'security': dict(
     intro='Lost files, viruses and stolen accounts are mostly preventable. I set up backups that are tested, protection on every device and simple habits your team can follow.',
@@ -118,6 +155,19 @@ DETAIL = {
     faq=[('What does a contract include?', 'It depends on your size and needs. The Premium package is the starting point for ongoing monthly support.'),
          ('Do you support NGOs outside Bo?', 'Yes, remotely across Sierra Leone, with visits where needed.')],
     notes=['note-ict-needs-assessment', 'note-small-business-it'], resources=['it-asset-register.xlsx', 'new-staff-it-setup.pdf', 'backup-security-checklist.pdf'], cases=[]),
+ 'documents': dict(
+    intro='A good document gets read, understood and acted on. I write, edit and lay out reports, manuals, proposals, agreements and forms, and turn the useful ones into templates.',
+    how=[('Collect the material', 'Your notes, data, old versions and the deadline.'), ('Agree the outline', 'Sections, length and who will read it.'), ('Write and lay out', 'Plain English, clean tables and your own branding.'), ('Review and hand over', 'One round of changes, then the final files you can edit.')],
+    faq=[('Which formats do you deliver?', 'Word, PowerPoint, Excel and PDF. You always get the editable file.'),
+         ('Can you work from data?', 'Yes. I can analyse the numbers, build the charts and write the report around them.'),
+         ('Do you write legal contracts?', 'I prepare and format agreements such as an MOU for you to review. For anything with legal risk, have a lawyer check it.')],
+    notes=['note-data-decisions'], resources=['monthly-report-template.pdf', 'logframe-template.pdf'], cases=['case-epi-data-audit']),
+ 'cards': dict(
+    intro='An ID card should be easy to print and easy to check. I design staff, student and health worker cards with a QR code, and the certificates that go with training and graduation.',
+    how=[('Agree the card', 'Names, photo, number, dates and what the QR code should show.'), ('Prepare the list', 'Your Excel list is checked for missing photos, numbers and spellings.'), ('Design and proof', 'You approve a sample card before anything is printed.'), ('Produce the batch', 'Print-ready sheets, and a check page if you need one.')],
+    faq=[('Do you print the plastic cards?', 'I supply print-ready files at the correct size. Plastic printing needs a card printer, which I can help you arrange.'),
+         ('What happens when someone leaves?', 'Where there is an online check page, a card can be marked as expired or replaced, so scanning it shows the truth.')],
+    notes=['note-qr-code-registration'], resources=[], cases=['case-chw-card-studio', 'case-staff-id-cards', 'case-growth-centre']),
 }
 
 FINDER = [
@@ -126,16 +176,19 @@ FINDER = [
     ('I am not sure our numbers are correct', 'quality'),
     ('I report to donors, a board or the DHMT', 'reporting'),
     ('Our spreadsheets are getting out of control', 'systems'),
+    ('I run a school, hotel or clinic on paper registers', 'software'),
     ('My staff need data or Excel skills', 'training'),
     ('Our computers are slow or keep breaking', 'hardware'),
     ('Our internet or Wi-Fi is unreliable', 'network'),
-    ('We need a website or professional email', 'web'),
+    ('My business needs a website', 'web'),
+    ('I need a report, manual or proposal written', 'documents'),
+    ('We need staff or student ID cards', 'cards'),
     ('I worry about losing files or viruses', 'security'),
     ('We have no one to look after our IT', 'contracts'),
 ]
 
 PRICE_FACTORS = [
-    ('Scope', 'How many forms, pages, indicators or devices are involved.'),
+    ('Scope', 'How many forms, pages, features or devices are involved.'),
     ('Data', 'How much data there is and how clean it is to start with.'),
     ('People', 'How many users, audiences or trainees need to be supported.'),
     ('Location', 'Onsite in Bo, travel elsewhere, or fully remote.'),

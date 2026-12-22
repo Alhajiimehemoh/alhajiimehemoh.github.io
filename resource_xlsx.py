@@ -1,6 +1,8 @@
 """Branded Excel resources. Shared template: a 'How to use' cover sheet, a styled main table with
 input cells marked, formulas guarded against blanks, validation lists and conditional formatting.
 Example rows are labelled as examples."""
+from site_config import SITE_URL
+SITE = SITE_URL.split('//')[1].strip('/')
 import os
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -72,7 +74,7 @@ def cover(wb, title, purpose, steps, legend=True):
     ws[f'B{r}'].font = Font(name=F, size=10, bold=True, color=AMBER)
     ws.merge_cells(f'B{r}:C{r}')
     r += 2
-    ws[f'B{r}'] = 'Free to use and adapt. Please keep this credit line.  ·  alhajiimehemoh.github.io  ·  Need it tailored? alhajiimehemoh@gmail.com'
+    ws[f'B{r}'] = 'Free to use and adapt. Please keep this credit line.  ·  ' + SITE + '  ·  Need it tailored? alhajiimehemoh@gmail.com'
     ws[f'B{r}'].font = Font(name=F, size=9, color=MUTED)
     ws.merge_cells(f'B{r}:C{r}')
     ws.page_setup.fitToWidth = 1
@@ -124,7 +126,7 @@ def table_sheet(wb, name, title, cols, nrows, example=None, formulas=None, calc_
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
-    ws.oddFooter.left.text = 'alhajiimehemoh.github.io'
+    ws.oddFooter.left.text = SITE
     ws.oddFooter.right.text = 'Page &P of &N'
     return ws, start + 1, start + len(rows)
 

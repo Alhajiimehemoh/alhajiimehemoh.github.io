@@ -1,13 +1,15 @@
 """Shared layout and helpers for build.py and extras.py. Edit site-wide things here."""
 import html, json, os, re, urllib.parse
 import site_config as C
+from services_content import GROUPS, SERVICES
 
-BASE = 'https://alhajiimehemoh.github.io/'
+BASE = C.SITE_URL
+SITE_HOST = BASE.split('//')[1].strip('/')
 WA = 'https://wa.me/23279301430'
 EMAIL = 'alhajiimehemoh@gmail.com'
 OUT = os.path.dirname(os.path.abspath(__file__))
 from aimlogo import aim_logo
-CSS_V = '36'
+CSS_V = '48'
 
 NAV = [('portfolio.html', 'Projects', 'nav.projects'), ('services.html', 'Services', 'nav.services'),
        ('resources.html', 'Resources', 'nav.resources'), ('community.html', 'Notes', 'nav.notes'),
@@ -71,10 +73,18 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
          crumbs=None, og_type='website', progress=True, body_class='', extra_head='', preload_hero=False):
     active = active or fn
     url = BASE if fn == 'index.html' else BASE + fn
-    links = ''.join(
-        '<a href="%s"%s%s data-i18n="%s">%s</a>' % (h, ' class="nav-cta"' if h == 'contact.html' else '',
-                                                     ' aria-current="page"' if h == active else '', k, t)
-        for h, t, k in NAV)
+    def nav(mega):
+        out = ''
+        for h, t, k in NAV:
+            a = '<a href="%s"%s%s data-i18n="%s">%s</a>' % (h, ' class="nav-cta"' if h == 'contact.html' else '',
+                                                           ' aria-current="page"' if h == active else '', k, t)
+            if mega and h == 'services.html':
+                cols = ''.join('<div><p>%s</p><ul>%s</ul></div>' % (esc(g['title']), ''.join(
+                    '<li><a href="service-%s.html">%s</a></li>' % (sv['key'], esc(sv['title'])) for sv in SERVICES if sv['group'] == g['key'])) for g in GROUPS)
+                a = ('<div class="has-menu">%s<button class="menu-tgl" type="button" aria-expanded="false" aria-controls="svcMenu" aria-label="Show all services"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>'
+                     '<div class="mega-menu" id="svcMenu"><div class="mm-in">%s</div></div></div>') % (a, cols)
+            out += a
+        return out
 
     # ---- structured data
     blocks = []
@@ -112,7 +122,7 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
-  <meta name="theme-color" content="#0F2430">
+  <meta name="theme-color" content="#00244E">
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{url}">
 
@@ -141,13 +151,12 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
 <body class="{body_class}">
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 <div class="intro" aria-hidden="true">{aim_logo("i", "aim-intro")}</div>
 
 <header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="index.html">{aim_logo("h", "aim-head")}<span>Alhaji Ibrahim Mehemoh</span></a>
-    <nav class="nav-links" aria-label="Main">{links}</nav>
+    <nav class="nav-links" aria-label="Main">{nav(True)}</nav>
     <div class="header-tools">
       {lang_btn}
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">&#9790;</button>
@@ -155,7 +164,7 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
     </div>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-    <div class="wrap">{links}</div>
+    <div class="wrap">{nav(False)}</div>
   </nav>
 </header>
 
@@ -171,7 +180,7 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
     <div class="foot-grid">
       <div>
         <h2>Alhaji Ibrahim Mehemoh</h2>
-        <p class="muted">Data Officer and M&amp;E specialist. Bo, Sierra Leone.</p>
+        <p class="muted">Data Officer and M&amp;E specialist in Bo, Sierra Leone. Client software, websites and IT work under the name AIM-Tech.</p>
         {soc_block}
       </div>
       <div>
@@ -206,7 +215,7 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
     </div>
     <p class="foot-logo">{aim_logo("f", "aim-foot", "AIM logo")}</p>
     <p class="wordmark" aria-hidden="true">Mehemoh<span>.</span></p>
-    <p class="foot-note">&copy; 2026 Alhaji Ibrahim Mehemoh &middot; <a href="rss.html">RSS</a></p>
+    <p class="foot-note">&copy; 2026 Alhaji Ibrahim Mehemoh <a href="rss.html">RSS</a></p>
   </div>
 </footer>
 </body>
@@ -218,8 +227,8 @@ def page(fn, title, desc, body, active=None, ld=None, noindex=False, sitemap=Tru
         PAGES.append(fn)
 
 
-def cta(heading='Need a dashboard, a data collection form or IT support?',
-        text='Tell me what you need to report on and who will read it. I will reply with a plan and a quote.',
+def cta(heading='Tell me what you need',
+        text='A dashboard, a system, a website or someone to fix the network. Describe it in a few lines and I will reply with a plan and a quote.',
         wa_text='Hello Alhaji, I would like to talk about a project.'):
     book = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a call</a>' % esc(C.BOOKING_URL)
             if C.BOOKING_URL else

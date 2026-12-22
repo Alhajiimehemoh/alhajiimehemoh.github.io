@@ -1,12 +1,12 @@
 {
   "name": "Alhaji Ibrahim Mehemoh",
   "short_name": "Alhaji",
-  "description": "Health data and M&E specialist, Bo, Sierra Leone.",
+  "description": "Health data, M&E, software and IT. Bo, Sierra Leone.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F3F6F4",
-  "theme_color": "#0F2430",
+  "background_color": "#F7F9FB",
+  "theme_color": "#00244E",
   "icons": [
     {
       "src": "images/icon-192.png",

@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (GitHub Pages ignores this file)
+/cv.html                        /hire  301
+/Alhaji_Ibrahim_Mehemoh_CV.pdf  /hire  301
+/cv-from-site.pdf               /hire  301
+/cv                             /hire  301
